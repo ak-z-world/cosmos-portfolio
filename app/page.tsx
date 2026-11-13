@@ -1,89 +1,58 @@
 "use client";
+
 import { useEffect } from "react";
-import Cursor from "@/components/ui/Cursor";
-import FilmOverlays from "@/components/ui/FilmOverlays";
 import Nav from "@/components/ui/Nav";
-import Ticker from "@/components/ui/Ticker";
-import Footer from "@/components/ui/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
-import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
-import ServicesSection from "@/components/sections/ServicesSection";
-import AchievementsSection from "@/components/sections/AchievementsSection";
+import ArchitectureSection from "@/components/sections/ArchitectureSection";
 import ContactSection from "@/components/sections/ContactSection";
+import Footer from "@/components/ui/Footer";
 
-export default function Portfolio() {
-  // Init EmailJS
+export default function Home() {
+  // Initialize EmailJS safely
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js";
+    script.async = true;
     script.onload = () => {
       (window as any).emailjs?.init("SyRCH9oGShrPj4VH-");
     };
     document.head.appendChild(script);
-    return () => { document.head.removeChild(script); };
+    return () => {
+      try {
+        document.head.removeChild(script);
+      } catch (e) {
+        // ignore if already unmounted
+      }
+    };
   }, []);
 
   return (
-    <>
-      {/* Cursor */}
-      <Cursor />
-
-      {/* Cinematic overlays: grain, vignette, letterbox, scanline */}
-      <FilmOverlays />
-
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col justify-between selection:bg-blue-100 selection:text-blue-700">
       {/* Navigation */}
       <Nav />
 
-      <main>
-        {/* ① Hero */}
+      {/* Main Sections */}
+      <main className="flex-1 w-full">
+        {/* ① Hero with Arun's Photo, Code Badge, 3D Ribbon & Stats Bar */}
         <HeroSection />
 
-        {/* Ticker tape */}
-        <Ticker />
-
-        {/* ② About */}
+        {/* ② About Narrative, Quote & Tech Stack */}
         <AboutSection />
 
-        {/* Divider */}
-        <div className="max-w-[1400px] mx-auto px-8">
-          <div className="hr-gold" />
-        </div>
-
-        {/* ③ Skills */}
-        <SkillsSection />
-
-        {/* Ticker tape reversed */}
-        <Ticker />
-
-        {/* ④ Projects */}
+        {/* ③ Products I've Built & Managed (Featured CRM + 6 Products) */}
         <ProjectsSection />
 
-        {/* Divider */}
-        <div className="max-w-[1400px] mx-auto px-8">
-          <div className="hr-gold" />
-        </div>
+        {/* ④ Architecture & Leadership Principles */}
+        <ArchitectureSection />
 
-        {/* ⑤ Services */}
-        <ServicesSection />
-
-        {/* Ticker tape */}
-        <Ticker />
-
-        {/* ⑥ Achievements */}
-        <AchievementsSection />
-
-        {/* Divider */}
-        <div className="max-w-[1400px] mx-auto px-8">
-          <div className="hr-gold" />
-        </div>
-
-        {/* ⑦ Contact */}
+        {/* ⑤ Let's Connect CTA & Quick Form */}
         <ContactSection />
       </main>
 
+      {/* Footer */}
       <Footer />
-    </>
+    </div>
   );
 }

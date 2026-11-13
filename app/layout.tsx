@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
-//@ts-ignore
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Arun Kumar S — AI Engineer · LLM Architect",
+  title: "Arunkumar Sivakumar — AI & Backend Systems Engineer",
   description:
-    "Portfolio of Arun Kumar S — Python Full-Stack Developer, AI Engineer, LLM Specialist from Chennai, India.",
+    "Portfolio of Arunkumar Sivakumar — AI & Backend Systems Engineer. Building production AI systems that actually ship — Agents, RAG, voice AI, and secure multi-tenant platforms.",
+  keywords: [
+    "Arunkumar Sivakumar",
+    "AI Engineer",
+    "Backend Systems Engineer",
+    "Python Developer",
+    "Django",
+    "FastAPI",
+    "Multi-Agent Systems",
+    "RAG",
+    "Voice AI",
+  ],
   openGraph: {
-    title: "Arun Kumar S — AI Engineer",
-    description: "Building intelligent systems that think, learn, and evolve.",
+    title: "Arunkumar Sivakumar — AI & Backend Systems Engineer",
+    description: "I build production AI systems that actually ship.",
     type: "website",
   },
 };
@@ -19,8 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className="scroll-smooth">
+      <body className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-700">
+        {children}
+      </body>
     </html>
   );
 }

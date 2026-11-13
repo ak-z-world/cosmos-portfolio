@@ -1,235 +1,222 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 
-const PROJECTS = [
-  {
-    num: "01",
-    featured: true,
-    title: "ATS Resume Builder & AI Checker",
-    desc:
-      "LLM-powered app that scores resumes, finds keyword gaps, and auto-generates optimised drafts using NLP pipelines and prompt engineering. 85%+ keyword match accuracy.",
-    tags: ["Python", "Django", "LLM APIs", "NLP", "React.js", "Redis"],
-    metrics: [
-      { val: "85%+", label: "Keyword match accuracy" },
-      { val: "3×", label: "Faster than manual" },
-    ],
-    link: "https://github.com/ak-z-world",
-  },
-  {
-    num: "02",
-    featured: false,
-    title: "HRMS AI Agent — QLoRA Fine-Tuned",
-    desc:
-      "HR AI assistant fine-tuned on custom HRMS datasets. 35% domain accuracy gain over baseline. Halved HR query resolution time in production.",
-    tags: ["QLoRA", "HuggingFace", "FastAPI", "RLHF", "Docker"],
-    metrics: [{ val: "35%", label: "Domain accuracy gain" }],
-    link: "https://github.com/ak-z-world",
-  },
-  {
-    num: "03",
-    featured: false,
-    title: "Django LMS — Performance Overhaul",
-    desc:
-      "Redis caching + query optimisation cut response time 40%, tripled concurrent user capacity. Sub-100ms average response achieved.",
-    tags: ["Django", "DRF", "Redis", "React.js"],
-    metrics: [{ val: "40%", label: "Faster response time" }],
-    link: "https://github.com/ak-z-world",
-  },
-  {
-    num: "04",
-    featured: false,
-    title: "FastAPI LMS + Next.js Frontend",
-    desc:
-      "High-performance async LMS. Sub-100ms API latency. Docker + Jenkins CI/CD pipeline. Full TypeScript frontend.",
-    tags: ["FastAPI", "Next.js", "TypeScript", "Docker"],
-    metrics: [{ val: "<100ms", label: "API latency" }],
-    link: "https://github.com/ak-z-world",
-  },
-];
-
-function FadeIn({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  GraduationCap,
+  Zap,
+  FileText,
+  Video,
+  Mic,
+  Cross,
+  PlusCircle,
+  BarChart3,
+  Users,
+  CheckCircle2,
+} from "lucide-react";
 
 export default function ProjectsSection() {
+  const secondaryProjects = [
+    {
+      id: "lms",
+      title: "LMS Platform",
+      desc: "Live classes, webinars & assessments",
+      icon: GraduationCap,
+      tag: "EdTech",
+    },
+    {
+      id: "quiz",
+      title: "Live Quiz SaaS",
+      desc: "Real-time quiz with leaderboards",
+      icon: Zap,
+      tag: "WebSockets",
+    },
+    {
+      id: "resume",
+      title: "AI Resume Builder",
+      desc: "Resume parsing, ATS & PDF generation",
+      icon: FileText,
+      tag: "LLMs / RAG",
+    },
+    {
+      id: "content-video-ai",
+      title: "Content & Video AI Platform",
+      desc: "Generate scripts, blogs & videos with GenAI",
+      icon: Video,
+      tag: "GenAI",
+    },
+    {
+      id: "voice",
+      title: "Voice AI Platform",
+      desc: "Real-time, natural voice conversations",
+      icon: Mic,
+      tag: "VoIP / STT-TTS",
+    },
+    {
+      id: "hms",
+      title: "Healthcare HMS",
+      desc: "Patient, billing & report workflows",
+      icon: Cross,
+      tag: "Healthcare",
+    },
+  ];
+
   return (
-    <section id="projects" className="py-40 px-8 max-w-[1400px] mx-auto">
-      <FadeIn>
-        <div className="flex items-center gap-4 mb-6">
-          <span className="section-label" style={{ fontFamily: "var(--font-space-mono)" }}>
-            Frame 004
-          </span>
-          <div className="h-px w-12 bg-film-gold opacity-30" />
-          <span className="section-label">Work</span>
-        </div>
-      </FadeIn>
-
-      <div className="overflow-hidden mb-20">
-        <motion.div
-          initial={{ y: "100%" }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="display-hero text-[clamp(52px,7vw,96px)] leading-[0.88] text-film-white"
-          style={{ fontFamily: "var(--font-bebas)" }}
-        >
-          Projects That <span className="text-gold-gradient">Matter</span>
-        </motion.div>
-      </div>
-
-      <div className="space-y-8">
-        {/* Featured project */}
-        <FadeIn delay={0.1}>
-          <div
-            className="film-card p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-3 gap-12 items-start relative overflow-hidden"
-            style={{ borderColor: "rgba(201,168,76,0.15)" }}
-          >
-            {/* Accent corner */}
-            <div
-              className="absolute top-0 right-0 w-40 h-40 pointer-events-none"
-              style={{
-                background: "radial-gradient(circle at top right, rgba(201,168,76,0.06), transparent 70%)",
-              }}
-            />
-            <div className="lg:col-span-2 space-y-6">
-              <div className="flex items-center gap-4">
-                <span
-                  className="text-film-gold"
-                  style={{ fontFamily: "var(--font-space-mono)", fontSize: 10, letterSpacing: "0.3em" }}
-                >
-                  01 — FEATURED
-                </span>
-              </div>
-              <div
-                className="text-3xl lg:text-4xl font-black text-film-white leading-tight"
-                style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.02em", fontSize: "clamp(28px,3.5vw,52px)" }}
-              >
-                {PROJECTS[0].title}
-              </div>
-              <p className="text-film-silver leading-relaxed" style={{ fontWeight: 300 }}>
-                {PROJECTS[0].desc}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {PROJECTS[0].tags.map((t) => (
-                  <span
-                    key={t}
-                    className="px-3 py-1.5 text-film-gold border border-film-gold/20 bg-film-gold/5 text-[10px] tracking-widest uppercase"
-                    style={{ fontFamily: "var(--font-space-mono)" }}
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={PROJECTS[0].link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-film-gold text-xs tracking-widest uppercase transition-all hover:gap-4"
-                style={{ fontFamily: "var(--font-space-mono)", cursor: "none" }}
-              >
-                View on GitHub →
-              </a>
-            </div>
-            <div className="space-y-6">
-              {PROJECTS[0].metrics.map((m) => (
-                <div key={m.label} className="border-l-2 border-film-gold/30 pl-6">
-                  <div
-                    className="text-4xl text-film-gold mb-1"
-                    style={{ fontFamily: "var(--font-bebas)" }}
-                  >
-                    {m.val}
-                  </div>
-                  <div
-                    className="text-film-silver text-xs tracking-widest uppercase"
-                    style={{ fontFamily: "var(--font-space-mono)" }}
-                  >
-                    {m.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+    <section id="projects" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+          <div>
+            <span className="text-[11px] font-bold tracking-widest text-blue-600 uppercase">
+              Portfolio
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Products I&apos;ve Built & Managed
+            </h2>
           </div>
-        </FadeIn>
 
-        {/* Other projects */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {PROJECTS.slice(1).map((p, i) => (
-            <FadeIn key={p.num} delay={0.1 + i * 0.1}>
-              <div className="film-card p-8 h-full flex flex-col justify-between space-y-6">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span
-                      className="text-film-gold opacity-60"
-                      style={{ fontFamily: "var(--font-space-mono)", fontSize: 10, letterSpacing: "0.3em" }}
-                    >
-                      {p.num}
-                    </span>
-                    {p.metrics[0] && (
-                      <span
-                        className="text-film-gold text-sm"
-                        style={{ fontFamily: "var(--font-bebas)", fontSize: 20 }}
-                      >
-                        {p.metrics[0].val}
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="text-film-white text-xl mb-3 leading-tight"
-                    style={{ fontFamily: "var(--font-bebas)", fontSize: "clamp(20px,2vw,26px)" }}
-                  >
-                    {p.title}
-                  </div>
-                  <p
-                    className="text-film-silver text-sm leading-relaxed mb-5"
-                    style={{ fontWeight: 300 }}
-                  >
-                    {p.desc}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2 py-1 text-film-silver border border-[#1a1a1f] text-[9px] tracking-widest uppercase"
-                        style={{ fontFamily: "var(--font-space-mono)" }}
-                      >
-                        {t}
-                      </span>
-                    ))}
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors group"
+          >
+            <span>View All Projects</span>
+            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
+          </Link>
+        </div>
+
+        {/* 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* LEFT: Large Featured Card */}
+          <div className="lg:col-span-7 flex flex-col">
+            <Link
+              href="/projects/crm"
+              className="group relative flex flex-col justify-between h-full bg-gradient-to-br from-[#0b1329] via-[#0f172a] to-[#1e293b] rounded-3xl p-6 sm:p-8 text-white overflow-hidden shadow-xl shadow-slate-900/10 border border-slate-800 hover:border-blue-500/50 transition-all duration-300"
+            >
+              {/* Top: Badges & Header */}
+              <div className="space-y-4 relative z-10">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold tracking-wide">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+                    Featured
+                  </span>
+
+                  <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:scale-105 transition-all">
+                    <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-film-gold text-xs tracking-widest uppercase transition-all hover:gap-3 flex items-center gap-2"
-                  style={{ fontFamily: "var(--font-space-mono)", cursor: "none" }}
-                >
-                  View Project →
-                </a>
+
+                <div className="space-y-2">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white group-hover:text-blue-200 transition-colors">
+                    Multi-Agent CRM Platform
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed max-w-lg">
+                    An agentic, multi-tenant CRM with AI agents for lead management,
+                    intelligent follow-ups, content generation, and workflow
+                    automation.
+                  </p>
+                </div>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {["Django", "PostgreSQL", "Redis", "RAG", "Multi-Agent"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-md bg-white/10 text-slate-200 text-xs font-mono font-medium border border-white/5"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
+                </div>
               </div>
-            </FadeIn>
-          ))}
+
+              {/* CRM Dashboard Mockup Illustration */}
+              <div className="mt-8 pt-4 relative">
+                <div className="w-full bg-slate-900/90 rounded-2xl border border-slate-700/80 p-4 shadow-2xl backdrop-blur-md">
+                  {/* Mock Window Controls */}
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[10px] text-slate-400">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                      <span className="ml-2 font-mono text-slate-300">
+                        app.agentic-crm.internal
+                      </span>
+                    </div>
+                    <span className="text-blue-400 font-mono">Agent Status: Active</span>
+                  </div>
+
+                  {/* Mock Dashboard Content */}
+                  <div className="grid grid-cols-3 gap-3 pt-3">
+                    <div className="p-3 bg-slate-800/70 rounded-xl border border-slate-700/50">
+                      <div className="text-[10px] text-slate-400">Total Leads</div>
+                      <div className="text-lg font-bold text-white mt-0.5">24,580</div>
+                      <div className="text-[9px] text-emerald-400 flex items-center gap-1 mt-1">
+                        <span>↑ 18.2%</span> AI Qual.
+                      </div>
+                    </div>
+                    <div className="p-3 bg-slate-800/70 rounded-xl border border-slate-700/50">
+                      <div className="text-[10px] text-slate-400">Autonomous Follow-ups</div>
+                      <div className="text-lg font-bold text-white mt-0.5">92.4%</div>
+                      <div className="text-[9px] text-blue-400 mt-1">Zero latency</div>
+                    </div>
+                    <div className="p-3 bg-slate-800/70 rounded-xl border border-slate-700/50">
+                      <div className="text-[10px] text-slate-400">Active Tenants</div>
+                      <div className="text-lg font-bold text-white mt-0.5">14</div>
+                      <div className="text-[9px] text-indigo-400 mt-1">Isolated DBs</div>
+                    </div>
+                  </div>
+
+                  {/* Simulated Activity Stream */}
+                  <div className="mt-3 p-2.5 bg-slate-950/60 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                      <span>Agent CRM: Auto-drafted personalized response</span>
+                    </div>
+                    <span className="text-slate-500 text-[10px]">12ms ago</span>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* RIGHT: 6 Interactive Project Rows */}
+          <div className="lg:col-span-5 flex flex-col gap-3">
+            {secondaryProjects.map((proj) => {
+              const Icon = proj.icon;
+              return (
+                <Link
+                  key={proj.id}
+                  href={`/projects/${proj.id}`}
+                  className="group flex items-center justify-between p-4 sm:p-4.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-blue-400 hover:shadow-md hover:shadow-blue-500/5 transition-all duration-200"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm sm:text-base font-bold text-slate-900 truncate group-hover:text-blue-600 transition-colors">
+                        {proj.title}
+                      </h4>
+                      <p className="text-xs text-slate-500 truncate mt-0.5">
+                        {proj.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pl-3 flex-shrink-0">
+                    <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200/60">
+                      {proj.tag}
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

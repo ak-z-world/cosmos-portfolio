@@ -1,123 +1,144 @@
 "use client";
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Download, Menu, X, ArrowUpRight } from "lucide-react";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Skills", href: "/skills" },
-  { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
+const NAV_ITEMS = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Projects", href: "/projects" },
+  { name: "Skills", href: "/skills" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const { scrollY } = useScroll();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Trigger background styling when scrolled past 20px
-  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 20));
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 15);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#000000]/80 backdrop-blur-xl border-b border-neutral-900 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm py-3"
+          : "bg-white/50 backdrop-blur-sm border-b border-slate-200/40 py-4"
       }`}
-      // RESTORED: This 40px padding prevents the top from getting cut off by your browser/frame
-      style={{ paddingTop: 40 }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-8 py-4 flex items-center justify-between">
-        
-        {/* Left: Logo Section */}
-        <Link
-          href="/"
-          className="block relative flex-shrink-0"
-          style={{ cursor: "none" }}
-        >
-          {/* Sized appropriately so it doesn't render tiny */}
-          <Image
-            src="/logo.png"
-            alt="AK Logo"
-            width={140} 
-            height={148}
-            className="object-contain h-12 w-auto" 
-            priority
-          />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        {/* Brand / Logo */}
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            AK
+          </div>
+          <span className="font-bold text-slate-900 text-base tracking-tight group-hover:text-blue-600 transition-colors">
+            Arunkumar S.
+          </span>
         </Link>
 
-        {/* Center: Desktop Navigation */}
-        <nav className="hidden md:flex items-center justify-center gap-10 lg:gap-14 flex-1">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-400 hover:text-[#D4AF37] transition-colors duration-300"
-              style={{ cursor: "none" }}
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-1 sm:gap-2 lg:gap-3 bg-slate-100/70 p-1.5 rounded-full border border-slate-200/60">
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : item.href.startsWith("/#")
+                ? false
+                : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`relative px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                  isActive
+                    ? "text-blue-700 bg-blue-100 font-semibold shadow-xs"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/60"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Right: CTA Button */}
-        <Link
-          href="/contact"
-          className="hidden md:flex items-center justify-center px-7 py-2.5 border border-[#D4AF37]/50 rounded-full text-[#D4AF37] hover:bg-[#D4AF37]/10 hover:border-[#D4AF37] hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all duration-300 text-[12px] tracking-[0.15em] font-light flex-shrink-0"
-          style={{ cursor: "none" }}
-        >
-          Let's Build →
-        </Link>
+        {/* Download Resume Button */}
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="mailto:sivaarun10@gmail.com?subject=Resume%20Request%20-%20Arunkumar%20Sivakumar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium tracking-wide shadow-sm hover:shadow-md transition-all duration-200 group active:scale-95"
+          >
+            <Download className="w-3.5 h-3.5 text-slate-300 group-hover:text-white transition-colors" />
+            <span>Download Resume</span>
+          </a>
+        </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <button
-          className="md:hidden flex flex-col gap-[5px] p-2 relative z-50 ml-auto"
-          onClick={() => setOpen(!open)}
-          style={{ cursor: "none" }}
-          aria-label="Toggle Menu"
-        >
-          <span className={`block w-6 h-px bg-[#D4AF37] transition-all duration-300 ${open ? "rotate-45 translate-y-[6px]" : ""}`} />
-          <span className={`block w-4 h-px bg-[#D4AF37] transition-all duration-300 ${open ? "opacity-0" : ""}`} />
-          <span className={`block w-6 h-px bg-[#D4AF37] transition-all duration-300 ${open ? "-rotate-45 -translate-y-[6px]" : ""}`} />
-        </button>
+        {/* Mobile Hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <a
+            href="mailto:sivaarun10@gmail.com?subject=Resume%20Request%20-%20Arunkumar%20Sivakumar"
+            className="p-2 rounded-lg bg-slate-900 text-white text-xs"
+            aria-label="Download Resume"
+          >
+            <Download className="w-4 h-4" />
+          </a>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      <motion.div
-        initial={false}
-        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="overflow-hidden md:hidden bg-[#030303] border-t border-neutral-900 absolute w-full left-0 top-full shadow-2xl"
-      >
-        <div className="px-8 py-8 flex flex-col gap-6">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-400 hover:text-[#D4AF37] transition-colors duration-300 block text-center"
-              style={{ cursor: "none" }}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-4 flex items-center justify-center w-full px-6 py-3 border border-[#D4AF37]/50 rounded-full text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all duration-300 text-[11px] tracking-[0.2em] uppercase font-light"
-            style={{ cursor: "none" }}
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden border-b border-slate-200 bg-white/95 backdrop-blur-md px-6 py-5 overflow-hidden"
           >
-            Let's Build →
-          </Link>
-        </div>
-      </motion.div>
-    </motion.header>
+            <div className="flex flex-col gap-3">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                >
+                  {item.name}
+                </Link>
+              ))}
+              <div className="pt-2 border-t border-slate-100">
+                <a
+                  href="mailto:sivaarun10@gmail.com?subject=Resume%20Request%20-%20Arunkumar%20Sivakumar"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold tracking-wide"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download Resume</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

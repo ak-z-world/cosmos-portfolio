@@ -9,67 +9,36 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-dm-sans)", "sans-serif"],
-        display: ["var(--font-bebas)", "sans-serif"],
-        mono: ["var(--font-space-mono)", "monospace"],
-        heading: ["var(--font-neue)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
-        film: {
-          black: "#080808",
-          deep: "#0d0d0f",
-          card: "#111114",
-          border: "#1a1a1f",
-          muted: "#2a2a35",
-          gold: "#c9a84c",
-          amber: "#e8b84b",
-          silver: "#a8b0c0",
-          white: "#f0f4ff",
-          red: "#e63946",
-          blue: "#4361ee",
-          cyan: "#4cc9f0",
+        brand: {
+          50: "#eff6ff",
+          100: "#dbeafe",
+          200: "#bfdbfe",
+          300: "#93c5fd",
+          400: "#60a5fa",
+          500: "#3b82f6",
+          600: "#2563eb",
+          700: "#1d4ed8",
+          800: "#1e40af",
+          900: "#1e3a8a",
         },
-      },
-      backgroundImage: {
-        "film-grain": "url('/grain.png')",
-        "vignette": "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.85) 100%)",
       },
       keyframes: {
-        "flicker": {
-          "0%, 100%": { opacity: "1" },
-          "92%": { opacity: "1" },
-          "93%": { opacity: "0.85" },
-          "94%": { opacity: "1" },
-          "96%": { opacity: "0.9" },
-          "97%": { opacity: "1" },
-        },
-        "scan": {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(100vh)" },
-        },
-        "ticker": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "glow-pulse": {
-          "0%, 100%": { opacity: "0.6", filter: "blur(20px)" },
-          "50%": { opacity: "1", filter: "blur(30px)" },
-        },
-        "float": {
+        float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
+          "50%": { transform: "translateY(-8px)" },
         },
-        "counter": {
-          from: { opacity: "0", transform: "translateY(20px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+        pulseSlow: {
+          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
+          "50%": { opacity: "0.8", transform: "scale(1.05)" },
         },
       },
       animation: {
-        "flicker": "flicker 8s infinite",
-        "scan": "scan 6s linear infinite",
-        "ticker": "ticker 30s linear infinite",
-        "glow-pulse": "glow-pulse 4s ease-in-out infinite",
-        "float": "float 6s ease-in-out infinite",
+        float: "float 5s ease-in-out infinite",
+        pulseSlow: "pulseSlow 6s ease-in-out infinite",
       },
     },
   },

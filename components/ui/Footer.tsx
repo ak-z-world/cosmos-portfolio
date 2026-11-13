@@ -1,61 +1,101 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+
+import Link from "next/link";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Mail } from "lucide-react";
 
 export default function Footer() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
   return (
-    <footer
-      ref={ref}
-      className="border-t border-[#1a1a1f] py-12 px-8"
-      style={{ background: "rgba(8,8,8,0.95)" }}
-    >
-      <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 1 }}
-          className="text-film-gold glow-gold"
-          style={{ fontFamily: "var(--font-bebas)", fontSize: 32, letterSpacing: "0.1em" }}
-        >
-          AK<span className="text-white opacity-30">.</span>WORLD
-        </motion.div>
+    <footer className="w-full bg-white border-t border-slate-200 mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Logo & Name */}
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shadow-sm">
+              AK
+            </div>
+            <span className="font-bold text-slate-900 text-sm tracking-tight group-hover:text-blue-600 transition-colors">
+              Arunkumar Sivakumar
+            </span>
+          </Link>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="text-film-silver text-xs text-center"
-          style={{ fontFamily: "var(--font-space-mono)" }}
-        >
-          © 2025 Arun Kumar S — Built beyond imagination
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="flex items-center gap-8"
-        >
-          {[
-            { label: "GitHub", href: "https://github.com/ak-z-world" },
-            { label: "LinkedIn", href: "https://www.linkedin.com/in/arun-kumar-76a825200/" },
-            { label: "Email", href: "mailto:sivaarun10@gmail.com" },
-          ].map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
-              rel="noreferrer"
-              className="nav-link"
-              style={{ cursor: "none" }}
+          {/* Quick Links */}
+          <nav className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+            <Link
+              href="/"
+              className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
             >
-              {l.label}
+              Home
+            </Link>
+            <Link
+              href="/about"
+              className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              About
+            </Link>
+            <Link
+              href="/projects"
+              className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Projects
+            </Link>
+            <Link
+              href="/skills"
+              className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Skills
+            </Link>
+            <Link
+              href="/#architecture"
+              className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Architecture
+            </Link>
+            <Link
+              href="/contact"
+              className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Contact
+            </Link>
+          </nav>
+
+          {/* Social Icons */}
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/ak-z-world"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center transition-colors shadow-xs"
+              aria-label="GitHub Profile"
+            >
+              <FaGithub className="w-4 h-4" />
             </a>
-          ))}
-        </motion.div>
+            <a
+              href="https://www.linkedin.com/in/arunkumar-ai-developer/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-blue-600 flex items-center justify-center transition-colors shadow-xs"
+              aria-label="LinkedIn Profile"
+            >
+              <FaLinkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:sivaarun10@gmail.com"
+              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-blue-600 flex items-center justify-center transition-colors shadow-xs"
+              aria-label="Email Arun"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom copyright line */}
+        <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
+          <p>© {new Date().getFullYear()} Arunkumar Sivakumar. All rights reserved.</p>
+          <p className="flex items-center gap-1.5">
+            Designed for high performance & built with Next.js 14 & Tailwind CSS
+          </p>
+        </div>
       </div>
     </footer>
   );
