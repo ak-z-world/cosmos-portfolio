@@ -293,9 +293,9 @@ export default function ProjectDetailClient({
                             <span className="text-[8px] text-emerald-600 block mt-0.5">↑ 18%</span>
                           </div>
                           <div className="bg-white p-2 rounded-lg border border-slate-200 shadow-xs">
-                            <span className="text-[9px] text-slate-400 block">Conversion</span>
-                            <span className="text-sm font-extrabold text-blue-600">26.4%</span>
-                            <span className="text-[8px] text-blue-600 block mt-0.5">Optimal</span>
+                            <span className="text-[9px] text-slate-400 block">Reply Safety</span>
+                            <span className="text-sm font-extrabold text-blue-600">Grounded</span>
+                            <span className="text-[8px] text-blue-600 block mt-0.5">Checked</span>
                           </div>
                         </div>
 

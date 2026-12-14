@@ -1,105 +1,190 @@
 [
   {
     "slug": "crm",
-    "title": "Lead Squad",
-    "highlightWord": "Squad",
-    "tagline": "Multi-Agent AI CRM Platform",
+    "title": "AI Lead Management CRM",
+    "highlightWord": "CRM",
+    "tagline": "Multi-Tenant CRM with 16 Specialised AI Agents",
     "category": "CRM & Automation",
     "status": "Production",
-    "heroDescription": "An agentic, multi-tenant CRM that automates lead management, follow-ups, content generation, and customer engagement using specialized AI agents.",
-    "badges": ["AI Agents", "Multi-Tenant", "Automation", "Production"],
+    "heroDescription": "A multi-tenant CRM where 16 specialised AI agents handle lead scoring, follow-ups, customer conversations and reporting, with strict safety checks before anything is sent.",
+    "badges": [
+      "16 AI Agents",
+      "Multi-Tenant",
+      "Human Handoff",
+      "Safety Gates"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
-      "about": "Lead Squad is a universal multi-tenant CRM platform enhanced with agentic AI to streamline lead capture, automated multi-touch follow-ups, and content generation. It centralizes leads from WhatsApp Cloud API, Meta Ads, Instagram, and Google, while allowing owners to query their live data in natural language.",
-      "problem": "Small and mid-size businesses lose leads because contacts live scattered across five apps, follow-ups depend on human memory, and owners have no single unified view of their sales pipeline.",
-      "solution": "Built a unified multi-tenant architecture with specialized Gemini Flash agents for autonomous qualification, vector RAG for customer context, WhatsApp Cloud API sync, and DPDP-compliant tenant isolation backed by 1,000 automated test gates.",
+      "about": "A multi-tenant lead management CRM built for small and mid-size businesses. Leads come in from WhatsApp, Instagram, Meta Ads and Google into one pipeline. Sixteen specialised agents score leads, draft and send follow-ups, handle customer conversations and prepare reports, each with a strict tool allowlist and an autonomy level: suggest, approve or auto.",
+      "problem": "Businesses lose leads because contacts are scattered across apps, follow-ups depend on human memory, and owners have no single view of their pipeline. Letting AI reply freely is risky: one invented price can cost a customer.",
+      "solution": "Built full tenant isolation with row-level security, grounded-figure checks that block any reply containing a price or percentage not in the business knowledge base and convert it to human handoff, prompt injection defences, and PII masking before any data reaches an AI provider.",
       "role": "Sole Developer (Design, Build, Deploy, Security)",
-      "timeline": "Jan 2025 – Present (Production)",
+      "timeline": "2025 – Present",
       "domain": "CRM, Automation, Generative AI"
     },
     "keyFeatures": [
       {
         "title": "AI Agents",
-        "description": "Specialized agents for lead qualification, follow-ups, and context-aware messaging.",
+        "description": "16 specialised agents for lead scoring, follow-up, conversation handling and reporting, each with a strict tool allowlist.",
         "icon": "Bot"
       },
       {
         "title": "Lead Automation",
-        "description": "Capture, auto-assign, follow-up, and nurture leads automatically from WhatsApp and Meta Ads.",
+        "description": "Capture leads from WhatsApp, Instagram, Meta Ads and Google, auto-assign them and follow up on schedule.",
         "icon": "Zap"
       },
       {
         "title": "Multi-Tenant",
-        "description": "Strict isolated data, roles, and configurations per organization with zero cross-tenant leakage.",
+        "description": "Full tenant isolation with row-level security. One business can never see another business's data.",
         "icon": "Layers"
       },
       {
         "title": "Pipeline & Deals",
-        "description": "Track leads, opportunities, and conversions with a customizable dynamic stage pipeline.",
+        "description": "Track leads, opportunities and conversions with a customisable stage pipeline.",
         "icon": "BarChart"
       },
       {
         "title": "Campaigns",
-        "description": "Automated email and official WhatsApp Cloud API template broadcasting and workflows.",
+        "description": "WhatsApp and email follow-up workflows with human approval where the business wants control.",
         "icon": "Mail"
       },
       {
         "title": "Content Generation",
-        "description": "Generate emails, follow-up messages, and social copy using contextual LLMs.",
+        "description": "Context-aware follow-up messages grounded in the business knowledge base, never invented prices.",
         "icon": "FileText"
       },
       {
         "title": "Reports & Analytics",
-        "description": "Real-time lead performance, team response activity, and conversion velocity insights.",
+        "description": "Lead performance, response activity and conversion reporting for owners.",
         "icon": "PieChart"
       },
       {
         "title": "Role & Access Control",
-        "description": "Secure, fine-grained role-based permissions with audited platform impersonation.",
+        "description": "Role-based permissions, prompt injection defences and PII masking before data reaches an AI provider.",
         "icon": "Shield"
       }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (WhatsApp Cloud API, Meta Ads, Google, Razorpay)",
       "steps": [
-        { "title": "Web / Mobile", "subtitle": "(React / Next.js)", "icon": "Monitor" },
-        { "title": "API Layer", "subtitle": "(Django DRF / FastAPI)", "icon": "Code2" },
-        { "title": "AI Agents", "subtitle": "(LLM / Vector RAG)", "icon": "Sparkles" },
-        { "title": "Data Layer", "subtitle": "(PostgreSQL / Redis)", "icon": "Database" }
+        {
+          "title": "Web / Mobile",
+          "subtitle": "(React / Next.js)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "API Layer",
+          "subtitle": "(Django DRF / FastAPI)",
+          "icon": "Code2"
+        },
+        {
+          "title": "AI Agents",
+          "subtitle": "(LLM / Vector RAG)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "Data Layer",
+          "subtitle": "(PostgreSQL / Redis)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Core Backend", "iconKey": "python" },
-      { "name": "Django", "category": "Web Framework", "iconKey": "django" },
-      { "name": "DRF", "category": "REST APIs", "iconKey": "drf" },
-      { "name": "React", "category": "Frontend UI", "iconKey": "react" },
-      { "name": "PostgreSQL", "category": "Database", "iconKey": "postgresql" },
-      { "name": "Redis", "category": "Cache & Queues", "iconKey": "redis" },
-      { "name": "Docker", "category": "DevOps", "iconKey": "docker" },
-      { "name": "Ollama", "category": "Local LLMs", "iconKey": "ollama" },
-      { "name": "Groq", "category": "Low-Latency Inference", "iconKey": "groq" },
-      { "name": "Gemini", "category": "Multimodal AI", "iconKey": "gemini" }
+      {
+        "name": "Python",
+        "category": "Core Backend",
+        "iconKey": "python"
+      },
+      {
+        "name": "Django",
+        "category": "Web Framework",
+        "iconKey": "django"
+      },
+      {
+        "name": "DRF",
+        "category": "REST APIs",
+        "iconKey": "drf"
+      },
+      {
+        "name": "React",
+        "category": "Frontend UI",
+        "iconKey": "react"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Database",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "Redis",
+        "category": "Cache & Queues",
+        "iconKey": "redis"
+      },
+      {
+        "name": "Docker",
+        "category": "DevOps",
+        "iconKey": "docker"
+      },
+      {
+        "name": "Gemini",
+        "category": "Local LLMs",
+        "iconKey": "ollama"
+      },
+      {
+        "name": "Groq",
+        "category": "Low-Latency Inference",
+        "iconKey": "groq"
+      },
+      {
+        "name": "Gemini",
+        "category": "Multimodal AI",
+        "iconKey": "gemini"
+      }
     ],
     "challenges": [
       {
-        "title": "Multi-Tenant Complexity",
-        "solution": "Designed a secure, isolated tenant architecture with role-based access, tenant-scoped querysets, and 1,000 backend test suites verifying zero data bleed."
+        "title": "AI Replies That Invent Prices",
+        "solution": "Grounded-figure checks compare every price and percentage in an outgoing reply against the business knowledge base. Anything ungrounded blocks the send and hands the conversation to a human."
       },
       {
-        "title": "Reliable AI Integration",
-        "solution": "Implemented a modular LLM gateway with forced JSON schemas, fallback providers (Ollama / Groq / Gemini), and per-tenant budget control caps."
+        "title": "Multi-Tenant Security",
+        "solution": "Row-level security, tenant identity taken from the authenticated session and never from the model, frozen tool allowlists in code, and PII masking before any AI provider call."
       }
     ],
     "results": [
-      { "metric": "1.2K+", "label": "Leads Managed in Beta", "icon": "Layers" },
-      { "metric": "26.4%", "label": "Higher Conversions", "icon": "TrendingUp" },
-      { "metric": "80%", "label": "Reduced Manual Work", "icon": "Zap" }
+      {
+        "metric": "16",
+        "label": "Specialised AI Agents",
+        "icon": "Bot"
+      },
+      {
+        "metric": "3",
+        "label": "Autonomy Levels: Suggest, Approve, Auto",
+        "icon": "Shield"
+      },
+      {
+        "metric": "0",
+        "label": "Cross-Tenant Data Leakage by Design",
+        "icon": "Layers"
+      }
     ],
     "gallery": [
-      { "title": "Executive Dashboard", "subtitle": "Lead volume, active deals, conversion trends, and active agent runtimes", "type": "crm-dash" },
-      { "title": "AI Agents Stream", "subtitle": "Lead Qualifier, Follow-Up Agent, and Content Agent running asynchronously", "type": "crm-agents" },
-      { "title": "Pipeline & Lead Board", "subtitle": "Segmented Hot, Warm, and Cold lead buckets with automated actions", "type": "crm-leads" }
+      {
+        "title": "Executive Dashboard",
+        "subtitle": "Lead volume, active deals, conversion trends, and active agent runtimes",
+        "type": "crm-dash"
+      },
+      {
+        "title": "AI Agents Stream",
+        "subtitle": "Lead Qualifier, Follow-Up Agent, and Content Agent running asynchronously",
+        "type": "crm-agents"
+      },
+      {
+        "title": "Pipeline & Lead Board",
+        "subtitle": "Segmented Hot, Warm, and Cold lead buckets with automated actions",
+        "type": "crm-leads"
+      }
     ]
   },
   {
@@ -109,12 +194,17 @@
     "tagline": "Multi-Product Learning Management System",
     "category": "EdTech & Enterprise SaaS",
     "status": "Production",
-    "heroDescription": "A multi-product Django LMS managing live classes, webinars, typing arcades, resume tools, and course sales across 11 integrated modules.",
-    "badges": ["Django", "PostgreSQL", "WebSockets", "Production"],
+    "heroDescription": "A learning platform with live classrooms, code practice, quizzes with live leaderboards and a lead CRM with WhatsApp messaging.",
+    "badges": [
+      "Django",
+      "PostgreSQL",
+      "WebSockets",
+      "Production"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
-      "about": "A multi-product learning management system serving an academy with students, tutors, and admins across live quizzes, typing training, resume building, webinars, and ebooks. Built with a database-driven settings engine replacing hardcoded configurations.",
+      "about": "A learning management system serving an academy with students, tutors and admins: live classrooms, code practice, quizzes with live leaderboards, webinars, ebooks and a lead CRM with WhatsApp messaging.",
       "problem": "Managing distinct educational products with separate user journeys, diverse payment gateways, live classes, and email triggers usually results in fragmented, brittle codebases.",
       "solution": "Architected an 11-app Django monolith with 139 dynamic settings keys, centralized Celery email engine with 46 templates, and HMAC-verified webhook payment activation that eliminates payment tampering.",
       "role": "Lead & Sole Backend Developer (Architecture to Deployment)",
@@ -122,35 +212,123 @@
       "domain": "EdTech, SaaS Backend, Real-Time Media"
     },
     "keyFeatures": [
-      { "title": "Settings Engine", "description": "Database-driven 139 settings keys allowing super admins to reconfigure keys, pricing, and SMTP without code deployment.", "icon": "Layers" },
-      { "title": "Real-Time Live Quiz", "description": "Django Channels and Redis-powered live quiz rooms with synchronized question reveals and live leaderboards.", "icon": "Zap" },
-      { "title": "Typing Arcade (TypeDojo)", "description": "50-game arcade across 5 levels with server-side anti-cheat score calculations and B2C subscription store.", "icon": "Bot" },
-      { "title": "HMAC Payment Trust", "description": "Purchases activate strictly via HMAC-verified Razorpay webhooks, eliminating client-side spoofing.", "icon": "Shield" },
-      { "title": "Central Email Engine", "description": "Central Celery engine driving 46 email templates across 17 modules with redaction and retry policies.", "icon": "Mail" },
-      { "title": "Webinar & Zoom Sync", "description": "Webinar scheduling with Zoom integration, AiSensy WhatsApp hooks, and verified referral commissions.", "icon": "BarChart" },
-      { "title": "Multi-Tier RBAC", "description": "Per-module permission gates enforcing strict boundaries between super admins, tutors, staff, and learners.", "icon": "PieChart" },
-      { "title": "TeleCRM & Lead Flow", "description": "Inbound lead capture synced with WhatsApp Cloud API and signature-verified webhook endpoints.", "icon": "FileText" }
+      {
+        "title": "Settings Engine",
+        "description": "Database-driven 139 settings keys allowing super admins to reconfigure keys, pricing, and SMTP without code deployment.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Real-Time Live Quiz",
+        "description": "Django Channels and Redis-powered live quiz rooms with synchronized question reveals and live leaderboards.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Typing Arcade (TypeDojo)",
+        "description": "50-game arcade across 5 levels with server-side anti-cheat score calculations and B2C subscription store.",
+        "icon": "Bot"
+      },
+      {
+        "title": "HMAC Payment Trust",
+        "description": "Purchases activate strictly via HMAC-verified Razorpay webhooks, eliminating client-side spoofing.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Central Email Engine",
+        "description": "Central Celery engine driving 46 email templates across 17 modules with redaction and retry policies.",
+        "icon": "Mail"
+      },
+      {
+        "title": "Webinar & Zoom Sync",
+        "description": "Webinar scheduling with Zoom integration, AiSensy WhatsApp hooks, and verified referral commissions.",
+        "icon": "BarChart"
+      },
+      {
+        "title": "Multi-Tier RBAC",
+        "description": "Per-module permission gates enforcing strict boundaries between super admins, tutors, staff, and learners.",
+        "icon": "PieChart"
+      },
+      {
+        "title": "TeleCRM & Lead Flow",
+        "description": "Inbound lead capture synced with WhatsApp Cloud API and signature-verified webhook endpoints.",
+        "icon": "FileText"
+      }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (Razorpay, WhatsApp Cloud API, Zoom, AiSensy, Turnstile)",
       "steps": [
-        { "title": "Able Pro / React", "subtitle": "(Admin & Learner UIs)", "icon": "Monitor" },
-        { "title": "Django Core", "subtitle": "(11 Apps / DRF Viewsets)", "icon": "Code2" },
-        { "title": "Channels & Celery", "subtitle": "(Real-Time / Async Tasks)", "icon": "Sparkles" },
-        { "title": "PostgreSQL & Redis", "subtitle": "(Relational Schema / Layer)", "icon": "Database" }
+        {
+          "title": "Able Pro / React",
+          "subtitle": "(Admin & Learner UIs)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "Django Core",
+          "subtitle": "(11 Apps / DRF Viewsets)",
+          "icon": "Code2"
+        },
+        {
+          "title": "Channels & Celery",
+          "subtitle": "(Real-Time / Async Tasks)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "PostgreSQL & Redis",
+          "subtitle": "(Relational Schema / Layer)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Backend Core", "iconKey": "python" },
-      { "name": "Django", "category": "Monolith Framework", "iconKey": "django" },
-      { "name": "DRF", "category": "REST API Engine", "iconKey": "drf" },
-      { "name": "PostgreSQL", "category": "Relational Storage", "iconKey": "postgresql" },
-      { "name": "Redis", "category": "Channels & Caching", "iconKey": "redis" },
-      { "name": "Docker", "category": "Containers", "iconKey": "docker" },
-      { "name": "React", "category": "Admin Console", "iconKey": "react" },
-      { "name": "Next.js", "category": "Learner Frontends", "iconKey": "nextjs" },
-      { "name": "Celery", "category": "Task Workers", "iconKey": "celery" },
-      { "name": "WebSockets", "category": "Live Quiz Rooms", "iconKey": "channels" }
+      {
+        "name": "Python",
+        "category": "Backend Core",
+        "iconKey": "python"
+      },
+      {
+        "name": "Django",
+        "category": "Monolith Framework",
+        "iconKey": "django"
+      },
+      {
+        "name": "DRF",
+        "category": "REST API Engine",
+        "iconKey": "drf"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Relational Storage",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "Redis",
+        "category": "Channels & Caching",
+        "iconKey": "redis"
+      },
+      {
+        "name": "Docker",
+        "category": "Containers",
+        "iconKey": "docker"
+      },
+      {
+        "name": "React",
+        "category": "Admin Console",
+        "iconKey": "react"
+      },
+      {
+        "name": "Next.js",
+        "category": "Learner Frontends",
+        "iconKey": "nextjs"
+      },
+      {
+        "name": "Celery",
+        "category": "Task Workers",
+        "iconKey": "celery"
+      },
+      {
+        "name": "WebSockets",
+        "category": "Live Quiz Rooms",
+        "iconKey": "channels"
+      }
     ],
     "challenges": [
       {
@@ -163,14 +341,38 @@
       }
     ],
     "results": [
-      { "metric": "<100ms", "label": "API Response Profile", "icon": "Zap" },
-      { "metric": "46", "label": "Unified Email Templates", "icon": "Mail" },
-      { "metric": "139", "label": "Dynamic Settings Keys", "icon": "Layers" }
+      {
+        "metric": "11",
+        "label": "Integrated Modules",
+        "icon": "Layers"
+      },
+      {
+        "metric": "46",
+        "label": "Unified Email Templates",
+        "icon": "Mail"
+      },
+      {
+        "metric": "139",
+        "label": "Dynamic Settings Keys",
+        "icon": "Settings"
+      }
     ],
     "gallery": [
-      { "title": "Admin Dashboard", "subtitle": "Academy overview, course enrollments, active webinars, and revenue analytics", "type": "lms-admin" },
-      { "title": "Live Quiz Conduction", "subtitle": "Real-time room management with WebSocket broadcast and participant stream", "type": "lms-quiz" },
-      { "title": "TypeDojo Arcade", "subtitle": "Interactive typing games with server-side scoring and B2C plan checkout", "type": "lms-typing" }
+      {
+        "title": "Admin Dashboard",
+        "subtitle": "Academy overview, course enrollments, active webinars, and revenue analytics",
+        "type": "lms-admin"
+      },
+      {
+        "title": "Live Quiz Conduction",
+        "subtitle": "Real-time room management with WebSocket broadcast and participant stream",
+        "type": "lms-quiz"
+      },
+      {
+        "title": "TypeDojo Arcade",
+        "subtitle": "Interactive typing games with server-side scoring and B2C plan checkout",
+        "type": "lms-typing"
+      }
     ]
   },
   {
@@ -181,7 +383,12 @@
     "category": "Real-Time & EdTech",
     "status": "Production",
     "heroDescription": "A standalone, multi-tenant live quiz SaaS platform with synchronized question broadcasts, automated level progression, and dynamic Redis leaderboards.",
-    "badges": ["WebSockets", "Redis", "FastAPI / Django", "Production"],
+    "badges": [
+      "WebSockets",
+      "Redis",
+      "FastAPI / Django",
+      "Production"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
@@ -193,33 +400,113 @@
       "domain": "SaaS, Real-Time WebSockets, Gamification"
     },
     "keyFeatures": [
-      { "title": "Synchronized Countdown", "description": "Server-orchestrated question reveals with sub-20ms broadcast sync preventing timing exploits.", "icon": "Zap" },
-      { "title": "Dynamic Leaderboard", "description": "In-memory real-time participant rank computation using Redis atomic sorted sets.", "icon": "Trophy" },
-      { "title": "Multi-Tenant Isolation", "description": "Tenant admins manage their own events, sessions, and categories without cross-tenant data bleed.", "icon": "Layers" },
-      { "title": "Anti-Cheat Enforcement", "description": "Answers validated strictly on the server against active question clocks with single-submission locks.", "icon": "Shield" },
-      { "title": "Auto & Manual Modes", "description": "Host controls for advancing questions manually or switching to automated countdown triggers.", "icon": "Play" },
-      { "title": "Live Participant Metrics", "description": "Instant telemetry tracking question completion rates, accuracy distributions, and drop-offs.", "icon": "BarChart" },
-      { "title": "Subscription Plans", "description": "Tiered usage limits enforcing event count, simultaneous participants, and feature sets per tenant.", "icon": "PieChart" },
-      { "title": "Soft Delete Integrity", "description": "Archived deletion patterns ensuring live contest data is never accidentally purged.", "icon": "FileText" }
+      {
+        "title": "Synchronized Countdown",
+        "description": "Server-orchestrated question reveals with sub-20ms broadcast sync preventing timing exploits.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Dynamic Leaderboard",
+        "description": "In-memory real-time participant rank computation using Redis atomic sorted sets.",
+        "icon": "Trophy"
+      },
+      {
+        "title": "Multi-Tenant Isolation",
+        "description": "Tenant admins manage their own events, sessions, and categories without cross-tenant data bleed.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Anti-Cheat Enforcement",
+        "description": "Answers validated strictly on the server against active question clocks with single-submission locks.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Auto & Manual Modes",
+        "description": "Host controls for advancing questions manually or switching to automated countdown triggers.",
+        "icon": "Play"
+      },
+      {
+        "title": "Live Participant Metrics",
+        "description": "Instant telemetry tracking question completion rates, accuracy distributions, and drop-offs.",
+        "icon": "BarChart"
+      },
+      {
+        "title": "Subscription Plans",
+        "description": "Tiered usage limits enforcing event count, simultaneous participants, and feature sets per tenant.",
+        "icon": "PieChart"
+      },
+      {
+        "title": "Soft Delete Integrity",
+        "description": "Archived deletion patterns ensuring live contest data is never accidentally purged.",
+        "icon": "FileText"
+      }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (Turnstile Protection, Hostinger VPS, Razorpay Subscriptions)",
       "steps": [
-        { "title": "Web Clients", "subtitle": "(Next.js / WebSocket)", "icon": "Monitor" },
-        { "title": "Channels / Daphne", "subtitle": "(Async Event Router)", "icon": "Code2" },
-        { "title": "Redis Pub/Sub", "subtitle": "(In-Memory Sorted Sets)", "icon": "Sparkles" },
-        { "title": "PostgreSQL", "subtitle": "(Audit Attempts / Auth)", "icon": "Database" }
+        {
+          "title": "Web Clients",
+          "subtitle": "(Next.js / WebSocket)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "Channels / Daphne",
+          "subtitle": "(Async Event Router)",
+          "icon": "Code2"
+        },
+        {
+          "title": "Redis Pub/Sub",
+          "subtitle": "(In-Memory Sorted Sets)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "PostgreSQL",
+          "subtitle": "(Audit Attempts / Auth)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Core Language", "iconKey": "python" },
-      { "name": "Django DRF", "category": "API Layer", "iconKey": "django" },
-      { "name": "WebSockets", "category": "Real-time Protocol", "iconKey": "channels" },
-      { "name": "Redis", "category": "Leaderboard Cache", "iconKey": "redis" },
-      { "name": "PostgreSQL", "category": "Persistence", "iconKey": "postgresql" },
-      { "name": "React", "category": "Contestant UI", "iconKey": "react" },
-      { "name": "Tailwind CSS", "category": "Responsive Layout", "iconKey": "tailwind" },
-      { "name": "Docker", "category": "Containerization", "iconKey": "docker" }
+      {
+        "name": "Python",
+        "category": "Core Language",
+        "iconKey": "python"
+      },
+      {
+        "name": "Django DRF",
+        "category": "API Layer",
+        "iconKey": "django"
+      },
+      {
+        "name": "WebSockets",
+        "category": "Real-time Protocol",
+        "iconKey": "channels"
+      },
+      {
+        "name": "Redis",
+        "category": "Leaderboard Cache",
+        "iconKey": "redis"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Persistence",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "React",
+        "category": "Contestant UI",
+        "iconKey": "react"
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Responsive Layout",
+        "iconKey": "tailwind"
+      },
+      {
+        "name": "Docker",
+        "category": "Containerization",
+        "iconKey": "docker"
+      }
     ],
     "challenges": [
       {
@@ -232,14 +519,38 @@
       }
     ],
     "results": [
-      { "metric": "<20ms", "label": "WebSocket Broadcast Latency", "icon": "Zap" },
-      { "metric": "100%", "label": "Synchronized Timers", "icon": "Clock" },
-      { "metric": "0", "label": "Client-Side Trust Exploits", "icon": "ShieldCheck" }
+      {
+        "metric": "Real-Time",
+        "label": "Synchronised Question Broadcasts",
+        "icon": "Zap"
+      },
+      {
+        "metric": "Live",
+        "label": "Leaderboards During the Quiz",
+        "icon": "BarChart"
+      },
+      {
+        "metric": "Multi-Tenant",
+        "label": "Isolated Rooms per Organisation",
+        "icon": "Shield"
+      }
     ],
     "gallery": [
-      { "title": "Live Quiz Room", "subtitle": "Synchronized question screen with countdown clock and options", "type": "quiz-room" },
-      { "title": "Real-Time Leaderboard", "subtitle": "Instant leaderboard rankings updated via Redis sorted sets", "type": "quiz-leaderboard" },
-      { "title": "Tenant Event Manager", "subtitle": "Organizing categories, sessions, and dynamic difficulty levels", "type": "quiz-admin" }
+      {
+        "title": "Live Quiz Room",
+        "subtitle": "Synchronized question screen with countdown clock and options",
+        "type": "quiz-room"
+      },
+      {
+        "title": "Real-Time Leaderboard",
+        "subtitle": "Instant leaderboard rankings updated via Redis sorted sets",
+        "type": "quiz-leaderboard"
+      },
+      {
+        "title": "Tenant Event Manager",
+        "subtitle": "Organizing categories, sessions, and dynamic difficulty levels",
+        "type": "quiz-admin"
+      }
     ]
   },
   {
@@ -250,7 +561,12 @@
     "category": "AI & Document Engineering",
     "status": "Production",
     "heroDescription": "FastAPI document AI engine utilizing Llama Parser, Gemini, and Groq to convert unstructured resumes into ATS-optimized templates with automated PDF rendering.",
-    "badges": ["FastAPI", "Gemini", "Llama Parser", "Docker"],
+    "badges": [
+      "FastAPI",
+      "Gemini",
+      "Llama Parser",
+      "Docker"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
@@ -262,33 +578,113 @@
       "domain": "Document AI, LLMs, PDF Generation"
     },
     "keyFeatures": [
-      { "title": "AI Resume Parsing", "description": "Extracts unstructured work experience, skills, and education into editable schema models automatically.", "icon": "FileText" },
-      { "title": "ATS Scoring Engine", "description": "Evaluates candidate resumes against job description keywords and structural readability metrics.", "icon": "BarChart" },
-      { "title": "Dual-Model Fallback", "description": "Gemini and Groq failover gateway ensuring 99.9% availability during provider rate limits.", "icon": "Zap" },
-      { "title": "Pixel-Perfect PDF", "description": "High-fidelity PDF generation with WeasyPrint utilizing printable HTML/CSS templates.", "icon": "Layers" },
-      { "title": "Live AI Suggestions", "description": "Contextual rewriting recommendations for impactful bullet points and active verbs.", "icon": "Bot" },
-      { "title": "Token Optimization", "description": "Prompt trimming and token throttling reducing per-parsing inference costs by 40%.", "icon": "PieChart" },
-      { "title": "Dockerized Staging", "description": "Containerized microservice setup establishing the company's first standardized Docker workflow.", "icon": "Box" },
-      { "title": "PassATS Integration", "description": "Razorpay subscription hooks, activation webhooks, and automated renewal reminders.", "icon": "Shield" }
+      {
+        "title": "AI Resume Parsing",
+        "description": "Extracts unstructured work experience, skills, and education into editable schema models automatically.",
+        "icon": "FileText"
+      },
+      {
+        "title": "ATS Scoring Engine",
+        "description": "Evaluates candidate resumes against job description keywords and structural readability metrics.",
+        "icon": "BarChart"
+      },
+      {
+        "title": "Dual-Model Fallback",
+        "description": "Gemini and Groq failover gateway ensuring 99.9% availability during provider rate limits.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Pixel-Perfect PDF",
+        "description": "High-fidelity PDF generation with WeasyPrint utilizing printable HTML/CSS templates.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Live AI Suggestions",
+        "description": "Contextual rewriting recommendations for impactful bullet points and active verbs.",
+        "icon": "Bot"
+      },
+      {
+        "title": "Token Optimization",
+        "description": "Prompt trimming and token throttling reducing per-parsing inference costs by 40%.",
+        "icon": "PieChart"
+      },
+      {
+        "title": "Dockerized Staging",
+        "description": "Containerized microservice setup establishing the company's first standardized Docker workflow.",
+        "icon": "Box"
+      },
+      {
+        "title": "PassATS Integration",
+        "description": "Razorpay subscription hooks, activation webhooks, and automated renewal reminders.",
+        "icon": "Shield"
+      }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (Gemini API, Groq LLM, Llama Parser, Razorpay Webhooks)",
       "steps": [
-        { "title": "Web App", "subtitle": "(Next.js / Upload)", "icon": "Monitor" },
-        { "title": "FastAPI Gateway", "subtitle": "(Async Validation)", "icon": "Code2" },
-        { "title": "LLM & Parser", "subtitle": "(Gemini / Groq / Llama)", "icon": "Sparkles" },
-        { "title": "WeasyPrint & DB", "subtitle": "(PDF Render / Postgres)", "icon": "Database" }
+        {
+          "title": "Web App",
+          "subtitle": "(Next.js / Upload)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "FastAPI Gateway",
+          "subtitle": "(Async Validation)",
+          "icon": "Code2"
+        },
+        {
+          "title": "LLM & Parser",
+          "subtitle": "(Gemini / Groq / Llama)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "WeasyPrint & DB",
+          "subtitle": "(PDF Render / Postgres)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Core Language", "iconKey": "python" },
-      { "name": "FastAPI", "category": "Microservice", "iconKey": "fastapi" },
-      { "name": "Gemini", "category": "LLM Inference", "iconKey": "gemini" },
-      { "name": "Groq", "category": "High-Speed Fallback", "iconKey": "groq" },
-      { "name": "Docker", "category": "Containerization", "iconKey": "docker" },
-      { "name": "PostgreSQL", "category": "Storage", "iconKey": "postgresql" },
-      { "name": "React", "category": "Editor Frontend", "iconKey": "react" },
-      { "name": "WeasyPrint", "category": "PDF Rendering", "iconKey": "python" }
+      {
+        "name": "Python",
+        "category": "Core Language",
+        "iconKey": "python"
+      },
+      {
+        "name": "FastAPI",
+        "category": "Microservice",
+        "iconKey": "fastapi"
+      },
+      {
+        "name": "Gemini",
+        "category": "LLM Inference",
+        "iconKey": "gemini"
+      },
+      {
+        "name": "Groq",
+        "category": "High-Speed Fallback",
+        "iconKey": "groq"
+      },
+      {
+        "name": "Docker",
+        "category": "Containerization",
+        "iconKey": "docker"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Storage",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "React",
+        "category": "Editor Frontend",
+        "iconKey": "react"
+      },
+      {
+        "name": "WeasyPrint",
+        "category": "PDF Rendering",
+        "iconKey": "python"
+      }
     ],
     "challenges": [
       {
@@ -297,205 +693,532 @@
       },
       {
         "title": "Per-Request Cost Control",
-        "solution": "Architected aggressive section token pruning, cutting inference costs by 40% while maintaining 92%+ ATS match accuracy."
+        "solution": "Architected aggressive section token pruning, cutting inference costs by 40%."
       }
     ],
     "results": [
-      { "metric": "40%", "label": "Inference Cost Reduction", "icon": "TrendingDown" },
-      { "metric": "92%", "label": "Average ATS Compatibility", "icon": "CheckCircle2" },
-      { "metric": "1st", "label": "Docker Project at Company", "icon": "Box" }
+      {
+        "metric": "Dual-Model",
+        "label": "Gemini and Groq Fallback Gateway",
+        "icon": "Bot"
+      },
+      {
+        "metric": "ATS",
+        "label": "Keyword Scoring Against Job Descriptions",
+        "icon": "FileText"
+      },
+      {
+        "metric": "1st",
+        "label": "Docker Project at the Company",
+        "icon": "Box"
+      }
     ],
     "gallery": [
-      { "title": "Resume Editor", "subtitle": "Section-by-section live resume builder with real-time AI suggestions", "type": "resume-editor" },
-      { "title": "ATS Match Report", "subtitle": "Score breakdown with missing keywords and formatting advisories", "type": "resume-score" },
-      { "title": "Exported PDF Preview", "subtitle": "Pixel-perfect formatted PDF rendered via WeasyPrint engine", "type": "resume-pdf" }
+      {
+        "title": "Resume Editor",
+        "subtitle": "Section-by-section live resume builder with real-time AI suggestions",
+        "type": "resume-editor"
+      },
+      {
+        "title": "ATS Match Report",
+        "subtitle": "Score breakdown with missing keywords and formatting advisories",
+        "type": "resume-score"
+      },
+      {
+        "title": "Exported PDF Preview",
+        "subtitle": "Pixel-perfect formatted PDF rendered via WeasyPrint engine",
+        "type": "resume-pdf"
+      }
     ]
   },
   {
     "slug": "content-video-ai",
-    "title": "Content & Video AI Platform",
-    "highlightWord": "Video",
-    "tagline": "Multi-Agent Content & Video Automation Engine",
+    "title": "Multi-Agent Content Platform",
+    "highlightWord": "Content",
+    "tagline": "Research, Creator and Publisher Agents with a Quality Gate",
     "category": "GenAI & Multi-Agent Swarms",
     "status": "Production",
-    "heroDescription": "A multi-agent automation platform where specialized AI agents research, draft, and package SEO publishing packs, voice-overs, and video assets.",
-    "badges": ["CrewAI", "FastAPI", "Edge TTS", "Production"],
+    "heroDescription": "A production platform where three agents, Research, Creator and Publisher, turn one topic into a complete ready-to-publish content pack, checked by a deterministic quality gate before anything goes out.",
+    "badges": [
+      "3 Agents",
+      "Quality Gate",
+      "Hybrid Retrieval",
+      "pgvector"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
-      "about": "A multi-agent content platform designed to research, write, and package publishing packs including SEO titles, descriptions, keyword tags, chapters, script, Edge TTS voice-overs, and video scenes.",
-      "problem": "Creators and small businesses spend hours researching, writing, voicing, and compiling video content across 5 separate fragmented tools.",
-      "solution": "Architected a strict 3-agent pipeline with a hard cap of 5 LLM calls per generation, zero-cost Edge TTS audio synthesis, and atomic credit wallet billing.",
-      "role": "Sole Developer (Design, Agents, Backend, Payments, Deploy)",
-      "timeline": "2024 – Present (Live Checkout Flow)",
-      "domain": "Agentic AI, Media Synthesis, SaaS"
+      "about": "A multi-agent content platform. The Research agent gathers and verifies source material, the Creator agent writes in the creator's own voice, and the Publisher agent packages the final content pack. Hybrid retrieval over the creator's own content, using pgvector, keyword search and recency, keeps the output sounding like the creator, not like generic AI.",
+      "problem": "AI content tools write fast but invent facts. One wrong statistic in a published script can damage a creator's credibility with their audience.",
+      "solution": "Built a deterministic quality gate in code that scores every script and checks every number and date against the research, so invented facts get caught before publishing. A failed script gets one repair attempt, kept only if it scores better than the original.",
+      "role": "Sole Developer (Design, Build, Deploy, Security)",
+      "timeline": "2025 – Present",
+      "domain": "Generative AI, Content Automation"
     },
     "keyFeatures": [
-      { "title": "Strict Multi-Agent Pipeline", "description": "Exactly 3 agents (Research → Creator → Publisher) with a hard cap of 5 LLM calls total for predictable unit economics.", "icon": "Bot" },
-      { "title": "Complete Publishing Pack", "description": "Generates SEO titles, descriptions, keyword tags, chapters, timestamps, and full scripts in a single pass.", "icon": "FileText" },
-      { "title": "Zero-Cost Voice Synthesis", "description": "Integrated Edge TTS for natural multi-lingual voice-over synthesis with zero per-minute audio API fees.", "icon": "Mic" },
-      { "title": "Scene Video Assembly", "description": "Visual scene compilation with character continuity rules and automated caption overlay insertion.", "icon": "Video" },
-      { "title": "Atomic Credit Wallet", "description": "Razorpay subscription billing tied to idempotent wallet transactions that guarantee zero double-charges.", "icon": "Shield" },
-      { "title": "FFmpeg Security Hardening", "description": "FFmpeg processes spawned strictly via argument arrays rather than shell strings, preventing injection.", "icon": "Code2" },
-      { "title": "Indian Language Support", "description": "Multi-lingual generation across Indian creator languages with localized voice outputs.", "icon": "Sparkles" },
-      { "title": "Freemium Conversion Model", "description": "Free preview tier that gates generation at the exact moment of proven user value.", "icon": "PieChart" }
+      {
+        "title": "Strict Multi-Agent Pipeline",
+        "description": "Exactly 3 agents (Research → Creator → Publisher) with a hard cap of 5 LLM calls total for predictable unit economics.",
+        "icon": "Bot"
+      },
+      {
+        "title": "Complete Publishing Pack",
+        "description": "Generates SEO titles, descriptions, keyword tags, chapters, timestamps, and full scripts in a single pass.",
+        "icon": "FileText"
+      },
+      {
+        "title": "Zero-Cost Voice Synthesis",
+        "description": "Integrated Edge TTS for natural multi-lingual voice-over synthesis with zero per-minute audio API fees.",
+        "icon": "Mic"
+      },
+      {
+        "title": "Scene Video Assembly",
+        "description": "Visual scene compilation with character continuity rules and automated caption overlay insertion.",
+        "icon": "Video"
+      },
+      {
+        "title": "Atomic Credit Wallet",
+        "description": "Razorpay subscription billing tied to idempotent wallet transactions that guarantee zero double-charges.",
+        "icon": "Shield"
+      },
+      {
+        "title": "FFmpeg Security Hardening",
+        "description": "FFmpeg processes spawned strictly via argument arrays rather than shell strings, preventing injection.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Indian Language Support",
+        "description": "Multi-lingual generation across Indian creator languages with localized voice outputs.",
+        "icon": "Sparkles"
+      },
+      {
+        "title": "Freemium Conversion Model",
+        "description": "Free preview tier that gates generation at the exact moment of proven user value.",
+        "icon": "PieChart"
+      }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (Razorpay Subscriptions, Edge TTS, Stock Media APIs, LLM Providers)",
       "steps": [
-        { "title": "Next.js UI", "subtitle": "(Topic Input & Controls)", "icon": "Monitor" },
-        { "title": "FastAPI Agent Pool", "subtitle": "(3-Agent Pipeline)", "icon": "Code2" },
-        { "title": "Edge TTS & FFmpeg", "subtitle": "(Audio & Video Merge)", "icon": "Sparkles" },
-        { "title": "PostgreSQL & S3", "subtitle": "(Credit Wallet & Media)", "icon": "Database" }
+        {
+          "title": "Next.js UI",
+          "subtitle": "(Topic Input & Controls)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "FastAPI Agent Pool",
+          "subtitle": "(3-Agent Pipeline)",
+          "icon": "Code2"
+        },
+        {
+          "title": "Edge TTS & FFmpeg",
+          "subtitle": "(Audio & Video Merge)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "PostgreSQL & S3",
+          "subtitle": "(Credit Wallet & Media)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Core Language", "iconKey": "python" },
-      { "name": "FastAPI", "category": "API Gateway", "iconKey": "fastapi" },
-      { "name": "CrewAI", "category": "Agent Swarm Design", "iconKey": "python" },
-      { "name": "Gemini", "category": "Primary LLM", "iconKey": "gemini" },
-      { "name": "Edge TTS", "category": "Voice Synthesis", "iconKey": "python" },
-      { "name": "FFmpeg", "category": "Media Engine", "iconKey": "docker" },
-      { "name": "PostgreSQL", "category": "Wallet & Records", "iconKey": "postgresql" },
-      { "name": "Docker", "category": "Containerization", "iconKey": "docker" }
+      {
+        "name": "Python",
+        "category": "Core Language",
+        "iconKey": "python"
+      },
+      {
+        "name": "FastAPI",
+        "category": "API Gateway",
+        "iconKey": "fastapi"
+      },
+      {
+        "name": "CrewAI",
+        "category": "Agent Swarm Design",
+        "iconKey": "python"
+      },
+      {
+        "name": "Gemini",
+        "category": "Primary LLM",
+        "iconKey": "gemini"
+      },
+      {
+        "name": "Edge TTS",
+        "category": "Voice Synthesis",
+        "iconKey": "python"
+      },
+      {
+        "name": "FFmpeg",
+        "category": "Media Engine",
+        "iconKey": "docker"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Wallet & Records",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "Docker",
+        "category": "Containerization",
+        "iconKey": "docker"
+      }
     ],
     "challenges": [
       {
-        "title": "Predictable Cost per Video",
-        "solution": "Enforced a strict 1-call-per-agent constraint and 5-call total cap, preventing autonomous conversational loops from blowing up token budgets."
+        "title": "Invented Facts in Scripts",
+        "solution": "A deterministic quality gate checks every number and date against the research and scores the writing. Invented facts are caught before publishing, not after."
       },
       {
-        "title": "Media Command Injection",
-        "solution": "Hardened video stitching by passing FFmpeg arguments as discrete sanitized arrays with strict SSRF URL allow-lists."
+        "title": "Sounding Like the Creator",
+        "solution": "Hybrid retrieval with pgvector, keyword search and recency over the creator's own past content, plus a novelty check that blocks content too similar to what they already published."
       }
     ],
     "results": [
-      { "metric": "5", "label": "Max LLM Calls per Pack", "icon": "Zap" },
-      { "metric": "0", "label": "Audio Synthesis API Cost", "icon": "TrendingDown" },
-      { "metric": "100%", "label": "Single-Developer Ownership", "icon": "CheckCircle2" }
+      {
+        "metric": "3",
+        "label": "Agents: Research, Creator, Publisher",
+        "icon": "Bot"
+      },
+      {
+        "metric": "5",
+        "label": "Max LLM Calls per Content Pack",
+        "icon": "Zap"
+      },
+      {
+        "metric": "100%",
+        "label": "Numbers and Dates Checked Against Research",
+        "icon": "Shield"
+      }
     ],
     "gallery": [
-      { "title": "Generation Console", "subtitle": "Topic research, tone selection, and live agent status monitors", "type": "content-pipeline" },
-      { "title": "Publishing Pack View", "subtitle": "SEO metadata, chapters, hashtags, and script breakdown", "type": "content-pack" },
-      { "title": "Video Preview Player", "subtitle": "Synchronized audio voice-over, captions, and compiled video scenes", "type": "content-video" }
+      {
+        "title": "Generation Console",
+        "subtitle": "Topic research, tone selection, and live agent status monitors",
+        "type": "content-pipeline"
+      },
+      {
+        "title": "Publishing Pack View",
+        "subtitle": "SEO metadata, chapters, hashtags, and script breakdown",
+        "type": "content-pack"
+      },
+      {
+        "title": "Video Preview Player",
+        "subtitle": "Synchronized audio voice-over, captions, and compiled video scenes",
+        "type": "content-video"
+      }
     ]
   },
   {
     "slug": "voice",
-    "title": "Voice AI Platform",
+    "title": "Voice AI Agent Platform",
     "highlightWord": "Voice",
-    "tagline": "Autonomous Real-Time Conversational Voice Agent",
+    "tagline": "Real-Time Voice Agents in English, Tamil and Hindi",
     "category": "Voice AI & Telephony",
-    "status": "Production",
-    "heroDescription": "A sub-500ms conversational voice platform utilizing LiveKit Agents, Sarvam AI, and Groq for natural telecalling and Indian-language lead qualification.",
-    "badges": ["LiveKit", "Sarvam AI", "FastAPI", "WebSockets"],
+    "status": "In Development",
+    "heroDescription": "A real-time voice agent platform for lead qualification and customer calls, with speech-to-text, LLM reasoning and text-to-speech streamed over WebSockets. Current response time is around 900 ms per turn, measured per stage on every call.",
+    "badges": [
+      "Real-Time Streaming",
+      "English, Tamil, Hindi",
+      "Latency Measured",
+      "Compliance Built In"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
-      "about": "A no-code telecalling voice agent platform designed to qualify leads and support customer conversations in Indian languages (English, Tamil, and Tanglish) with sub-500ms voice response latency.",
-      "problem": "Manual cold-calling is expensive and slow, while conventional phone bots sound robotic and have awkward 2–3 second latency pauses that ruin conversations.",
-      "solution": "Architected low-overhead LiveKit Agents with Sarvam AI STT/TTS and Groq LLM streaming, pre-buffered audio chunks, and a worldwide telecalling policy engine.",
-      "role": "Designer & Sole Developer (Speech Pipeline & Policy Engine)",
-      "timeline": "2024 – Present (Production Architecture)",
-      "domain": "Voice AI, Telephony, Speech-to-Speech"
+      "about": "A voice AI agent platform built end to end: speech-to-text, LLM reasoning and text-to-speech over WebSocket streaming, with Redis session state and Docker deployment. Agents qualify leads and handle customer calls in English, Tamil and Hindi.",
+      "problem": "A caller will not wait. If the agent takes too long to reply, the call feels dead and the person hangs up. Voice AI also has to respect consent, calling hours and disclosure rules.",
+      "solution": "Streamed every stage instead of waiting for each step to finish, and measured latency per stage on every call. Current response time is around 900 ms per turn, and I am actively researching and testing to bring it under 500 ms. Consent ledger, do-not-call enforcement, calling-window rules and AI disclosure are built into the platform, not added later.",
+      "role": "Sole Developer (Design, Build, Deploy, Security)",
+      "timeline": "2025 – Present",
+      "domain": "Voice AI, Telephony, Generative AI"
     },
     "keyFeatures": [
-      { "title": "Sub-500ms Voice Pipeline", "description": "Streamlined STT → LLM → TTS latency targeted to deliver first audible byte in under 300ms.", "icon": "Zap" },
-      { "title": "Indian Language Support", "description": "Native integration with Sarvam AI for fluent Tamil, Hindi, and Tanglish conversational accents.", "icon": "Mic" },
-      { "title": "5-Minute Website Ingestion", "description": "Automatically generates knowledge bases and prompts by ingesting a business's public website.", "icon": "Layers" },
-      { "title": "Worldwide Policy Engine", "description": "Built-in rules enforcing AI disclosure, Do-Not-Call registries, and permitted calling windows.", "icon": "Shield" },
-      { "title": "Interruption Handling", "description": "Instant speech detection that cuts off model speech when the caller interrupts naturally.", "icon": "Radio" },
-      { "title": "Budget Mode Toggle", "description": "Allows businesses to switch between high-fidelity and cost-optimized voice configurations.", "icon": "PieChart" },
-      { "title": "CRM Database Sync", "description": "Automatically dumps call transcripts, sentiment scores, and qualification tags into the CRM.", "icon": "Database" },
-      { "title": "LiveKit Agents Runtime", "description": "Direct provider streaming without bulky framework overhead in the critical live call path.", "icon": "Bot" }
+      {
+        "title": "Low-Latency Voice Pipeline",
+        "description": "Streaming speech-to-text, LLM and text-to-speech with per-stage latency measurement. Around 900 ms per turn today, researching under 500 ms.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Indian Language Support",
+        "description": "Native integration with Sarvam AI for fluent Tamil, Hindi, and Tanglish conversational accents.",
+        "icon": "Mic"
+      },
+      {
+        "title": "5-Minute Website Ingestion",
+        "description": "Automatically generates knowledge bases and prompts by ingesting a business's public website.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Worldwide Policy Engine",
+        "description": "Built-in rules enforcing AI disclosure, Do-Not-Call registries, and permitted calling windows.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Interruption Handling",
+        "description": "Instant speech detection that cuts off model speech when the caller interrupts naturally.",
+        "icon": "Radio"
+      },
+      {
+        "title": "Budget Mode Toggle",
+        "description": "Allows businesses to switch between high-fidelity and cost-optimized voice configurations.",
+        "icon": "PieChart"
+      },
+      {
+        "title": "CRM Database Sync",
+        "description": "Automatically dumps call transcripts, sentiment scores, and qualification tags into the CRM.",
+        "icon": "Database"
+      },
+      {
+        "title": "LiveKit Agents Runtime",
+        "description": "Direct provider streaming without bulky framework overhead in the critical live call path.",
+        "icon": "Bot"
+      }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (LiveKit Agents, Sarvam AI, Groq LLM, Telephony Carriers)",
       "steps": [
-        { "title": "VoIP / Phone", "subtitle": "(Audio Stream Input)", "icon": "Monitor" },
-        { "title": "LiveKit Server", "subtitle": "(WebRTC Media Bridge)", "icon": "Code2" },
-        { "title": "Sarvam & Groq", "subtitle": "(STT → LLM → TTS)", "icon": "Sparkles" },
-        { "title": "CRM Postgres", "subtitle": "(Call Transcript & Audit)", "icon": "Database" }
+        {
+          "title": "VoIP / Phone",
+          "subtitle": "(Audio Stream Input)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "LiveKit Server",
+          "subtitle": "(WebRTC Media Bridge)",
+          "icon": "Code2"
+        },
+        {
+          "title": "Sarvam & Groq",
+          "subtitle": "(STT → LLM → TTS)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "CRM Postgres",
+          "subtitle": "(Call Transcript & Audit)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Pipeline Runtime", "iconKey": "python" },
-      { "name": "FastAPI", "category": "API Gateway", "iconKey": "fastapi" },
-      { "name": "LiveKit Agents", "category": "Real-Time WebRTC", "iconKey": "channels" },
-      { "name": "Sarvam AI", "category": "Indian STT / TTS", "iconKey": "python" },
-      { "name": "Groq", "category": "Low-Latency LLM", "iconKey": "groq" },
-      { "name": "WebSockets", "category": "Bidirectional Audio", "iconKey": "channels" },
-      { "name": "PostgreSQL", "category": "Call Logs", "iconKey": "postgresql" },
-      { "name": "Docker", "category": "Deployment", "iconKey": "docker" }
+      {
+        "name": "Python",
+        "category": "Pipeline Runtime",
+        "iconKey": "python"
+      },
+      {
+        "name": "FastAPI",
+        "category": "API Gateway",
+        "iconKey": "fastapi"
+      },
+      {
+        "name": "LiveKit Agents",
+        "category": "Real-Time WebRTC",
+        "iconKey": "channels"
+      },
+      {
+        "name": "Sarvam AI",
+        "category": "Indian STT / TTS",
+        "iconKey": "python"
+      },
+      {
+        "name": "Groq",
+        "category": "Low-Latency LLM",
+        "iconKey": "groq"
+      },
+      {
+        "name": "WebSockets",
+        "category": "Bidirectional Audio",
+        "iconKey": "channels"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Call Logs",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "Docker",
+        "category": "Deployment",
+        "iconKey": "docker"
+      }
     ],
     "challenges": [
       {
-        "title": "Perceived Latency Engineering",
-        "solution": "Engineered natural fillers ('Let me check that...', 'Got it') and streamed early TTS chunks before the full model response completes."
+        "title": "Latency a Caller Can Feel",
+        "solution": "Per-stage latency measurement on every call, full streaming across speech-to-text, retrieval, model and text-to-speech, and active research toward under 500 ms."
       },
       {
-        "title": "Telecom Compliance",
-        "solution": "Built pre-declaration of AI calls and automated Do-Not-Call checks into the agent dialing schedule."
+        "title": "Calling Compliance",
+        "solution": "Consent ledger, do-not-call enforcement, calling-window rules and AI disclosure built into the platform from day one."
       }
     ],
     "results": [
-      { "metric": "<500ms", "label": "End-to-End Latency", "icon": "Zap" },
-      { "metric": "<300ms", "label": "First Audible Byte", "icon": "Clock" },
-      { "metric": "3+", "label": "Indian Languages Supported", "icon": "Mic" }
+      {
+        "metric": "~900ms",
+        "label": "Current Response Time per Turn",
+        "icon": "Zap"
+      },
+      {
+        "metric": "<500ms",
+        "label": "Latency Target Under Research and Testing",
+        "icon": "Gauge"
+      },
+      {
+        "metric": "3",
+        "label": "Languages: English, Tamil, Hindi",
+        "icon": "Mic"
+      }
     ],
     "gallery": [
-      { "title": "Agent Configurator", "subtitle": "Voice selection, prompt instruction, and knowledge base manager", "type": "voice-config" },
-      { "title": "Live Call Monitor", "subtitle": "Real-time speech waveform, latency telemetry, and live transcription", "type": "voice-telemetry" },
-      { "title": "Call Analytics", "subtitle": "Sentiment analysis, qualification outcomes, and duration metrics", "type": "voice-analytics" }
+      {
+        "title": "Agent Configurator",
+        "subtitle": "Voice selection, prompt instruction, and knowledge base manager",
+        "type": "voice-config"
+      },
+      {
+        "title": "Live Call Monitor",
+        "subtitle": "Real-time speech waveform, latency telemetry, and live transcription",
+        "type": "voice-telemetry"
+      },
+      {
+        "title": "Call Analytics",
+        "subtitle": "Sentiment analysis, qualification outcomes, and duration metrics",
+        "type": "voice-analytics"
+      }
     ]
   },
   {
     "slug": "hms",
-    "title": "Paediatric Clinic HMS",
+    "title": "Clinic Management System",
     "highlightWord": "Clinic",
-    "tagline": "Healthcare SaaS Hospital Management System",
+    "tagline": "Patient Records, Prescriptions, Billing and Vaccinations",
     "category": "Healthcare SaaS",
     "status": "Production",
-    "heroDescription": "A complete paediatric clinic management system with outpatient token queues, digital prescription signing, pharmacy dispensing, and 20,000+ legacy patient migrations.",
-    "badges": ["FastAPI", "PostgreSQL", "Next.js", "Production"],
+    "heroDescription": "A clinic management system covering patient records, prescriptions, billing, dispensing and vaccinations, with careful migration of 20,000+ existing records.",
+    "badges": [
+      "Healthcare",
+      "AWS Mumbai",
+      "20,000+ Records",
+      "Production"
+    ],
     "demoUrl": "https://akzworld.vercel.app",
     "repoUrl": "https://github.com/ak-z-world",
     "overview": {
-      "about": "A full-featured hospital management system for a busy paediatric clinic with an in-house pharmacy, managing outpatient queues, patient EHR vitals, digital prescription signing, inventory billing, and vaccination schedules.",
-      "problem": "High-volume clinics struggle with chaotic paper queues, handwritten prescription misreads, pharmacy stock leakage, and fragmented legacy patient histories.",
-      "solution": "Designed a cloud-only browser-first system on AWS Mumbai with 0.26-second print-ready prescription PDF generation, atomic pharmacy billing, and a 20,000+ patient zero-loss migration tool.",
-      "role": "Lead Developer (Full-Stack 13-Phase Build & Verification)",
-      "timeline": "2024 – 2025 (Delivered & Verified)",
-      "domain": "Healthcare SaaS, Clinic Operations, EHR"
+      "about": "A clinic management system for a busy paediatric clinic with an in-house pharmacy. It covers outpatient queues, patient records, digital prescriptions, pharmacy dispensing, billing and vaccination schedules, running on AWS Mumbai.",
+      "problem": "The clinic ran on paper and scattered records, with 20,000+ existing patient records that had to move into the new system without losing a single one.",
+      "solution": "Built a browser-first system on FastAPI, Next.js and PostgreSQL with atomic pharmacy billing, print-ready prescription PDFs, and careful migration tooling for the 20,000+ existing records.",
+      "role": "Sole Developer (Design, Build, Deploy, Security)",
+      "timeline": "2025 – Present (Production)",
+      "domain": "Healthcare, SaaS"
     },
     "keyFeatures": [
-      { "title": "OP Token Queue", "description": "Arrival-ordered queue tracking token status from receptionist check-in to doctor consultation.", "icon": "Users" },
-      { "title": "0.26s Prescription PDF", "description": "Instant signed prescription generation on A4 format with WHO growth charts and allergy checks.", "icon": "FileText" },
-      { "title": "Separated Dispensing & Billing", "description": "Prescription prints full course; counter bills only actually dispensed quantities with partial flow.", "icon": "Layers" },
-      { "title": "29-Dose Vaccination Matrix", "description": "Calculates UIP/IAP vaccine schedules with automated DUE, GIVEN, and OVERDUE patient trackers.", "icon": "Cross" },
-      { "title": "Zero-Loss Migration Tool", "description": "Custom dry-run importer migrating 20,000+ legacy records with dual UHID/Legacy ID validation.", "icon": "Database" },
-      { "title": "Station Auto-Printing", "description": "Per-clinic station tokens with daily sequence markers ensuring pile of printouts auto-sorts.", "icon": "Monitor" },
-      { "title": "Strict RBAC Roles", "description": "Chemist cannot access master catalogs; receptionist cannot modify doctor clinical notes.", "icon": "Shield" },
-      { "title": "221 Verified Backend Tests", "description": "Delivered with 221 passing backend tests and clean frontend typecheck and production build.", "icon": "CheckCircle2" }
+      {
+        "title": "OP Token Queue",
+        "description": "Arrival-ordered queue tracking token status from receptionist check-in to doctor consultation.",
+        "icon": "Users"
+      },
+      {
+        "title": "0.26s Prescription PDF",
+        "description": "Instant signed prescription generation on A4 format with WHO growth charts and allergy checks.",
+        "icon": "FileText"
+      },
+      {
+        "title": "Separated Dispensing & Billing",
+        "description": "Prescription prints full course; counter bills only actually dispensed quantities with partial flow.",
+        "icon": "Layers"
+      },
+      {
+        "title": "29-Dose Vaccination Matrix",
+        "description": "Calculates UIP/IAP vaccine schedules with automated DUE, GIVEN, and OVERDUE patient trackers.",
+        "icon": "Cross"
+      },
+      {
+        "title": "Zero-Loss Migration Tool",
+        "description": "Custom dry-run importer migrating 20,000+ legacy records with dual UHID/Legacy ID validation.",
+        "icon": "Database"
+      },
+      {
+        "title": "Station Auto-Printing",
+        "description": "Per-clinic station tokens with daily sequence markers ensuring pile of printouts auto-sorts.",
+        "icon": "Monitor"
+      },
+      {
+        "title": "Strict RBAC Roles",
+        "description": "Chemist cannot access master catalogs; receptionist cannot modify doctor clinical notes.",
+        "icon": "Shield"
+      },
+      {
+        "title": "221 Verified Backend Tests",
+        "description": "Delivered with 221 passing backend tests and clean frontend typecheck and production build.",
+        "icon": "CheckCircle2"
+      }
     ],
     "architecture": {
       "externalIntegrations": "External Integrations (AWS Mumbai Region, PDF Printing Station Agents, Migration Tooling)",
       "steps": [
-        { "title": "Clinic PWA", "subtitle": "(Next.js / Browser)", "icon": "Monitor" },
-        { "title": "FastAPI Core", "subtitle": "(DB-First Architecture)", "icon": "Code2" },
-        { "title": "PDF & Queue Engine", "subtitle": "(0.26s Generation)", "icon": "Sparkles" },
-        { "title": "PostgreSQL (AWS)", "subtitle": "(EHR Relational Schema)", "icon": "Database" }
+        {
+          "title": "Clinic PWA",
+          "subtitle": "(Next.js / Browser)",
+          "icon": "Monitor"
+        },
+        {
+          "title": "FastAPI Core",
+          "subtitle": "(DB-First Architecture)",
+          "icon": "Code2"
+        },
+        {
+          "title": "PDF & Queue Engine",
+          "subtitle": "(0.26s Generation)",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "PostgreSQL (AWS)",
+          "subtitle": "(EHR Relational Schema)",
+          "icon": "Database"
+        }
       ]
     },
     "techStack": [
-      { "name": "Python", "category": "Core Language", "iconKey": "python" },
-      { "name": "FastAPI", "category": "Backend Framework", "iconKey": "fastapi" },
-      { "name": "Next.js", "category": "Frontend UI", "iconKey": "nextjs" },
-      { "name": "PostgreSQL", "category": "Relational EHR", "iconKey": "postgresql" },
-      { "name": "Alembic", "category": "Migrations", "iconKey": "python" },
-      { "name": "Docker", "category": "Deployment", "iconKey": "docker" },
-      { "name": "Tailwind CSS", "category": "Design System", "iconKey": "tailwind" },
-      { "name": "AWS Mumbai", "category": "Cloud Hosting", "iconKey": "docker" }
+      {
+        "name": "Python",
+        "category": "Core Language",
+        "iconKey": "python"
+      },
+      {
+        "name": "FastAPI",
+        "category": "Backend Framework",
+        "iconKey": "fastapi"
+      },
+      {
+        "name": "Next.js",
+        "category": "Frontend UI",
+        "iconKey": "nextjs"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Relational EHR",
+        "iconKey": "postgresql"
+      },
+      {
+        "name": "Alembic",
+        "category": "Migrations",
+        "iconKey": "python"
+      },
+      {
+        "name": "Docker",
+        "category": "Deployment",
+        "iconKey": "docker"
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Design System",
+        "iconKey": "tailwind"
+      },
+      {
+        "name": "AWS Mumbai",
+        "category": "Cloud Hosting",
+        "iconKey": "docker"
+      }
     ],
     "challenges": [
       {
@@ -508,14 +1231,38 @@
       }
     ],
     "results": [
-      { "metric": "0.26s", "label": "Prescription Sign-to-Print", "icon": "Zap" },
-      { "metric": "20K+", "label": "Migrated Patient Records", "icon": "Database" },
-      { "metric": "221", "label": "Passing Test Gates", "icon": "CheckCircle2" }
+      {
+        "metric": "20,000+",
+        "label": "Existing Patient Records Migrated with Care",
+        "icon": "Database"
+      },
+      {
+        "metric": "0.26s",
+        "label": "Prescription Sign-to-Print",
+        "icon": "Zap"
+      },
+      {
+        "metric": "AWS",
+        "label": "Deployed on AWS Mumbai",
+        "icon": "Cloud"
+      }
     ],
     "gallery": [
-      { "title": "Doctor Queue & Visit", "subtitle": "Outpatient arrival tokens, pre-filled vitals, and consultation status", "type": "hms-queue" },
-      { "title": "Prescription Writer", "subtitle": "A4 printable prescription template with WHO growth chart and dosage", "type": "hms-rx" },
-      { "title": "Pharmacy & Billing", "subtitle": "Real-time stock deduction, batch selection, and partial dispensing", "type": "hms-billing" }
+      {
+        "title": "Doctor Queue & Visit",
+        "subtitle": "Outpatient arrival tokens, pre-filled vitals, and consultation status",
+        "type": "hms-queue"
+      },
+      {
+        "title": "Prescription Writer",
+        "subtitle": "A4 printable prescription template with WHO growth chart and dosage",
+        "type": "hms-rx"
+      },
+      {
+        "title": "Pharmacy & Billing",
+        "subtitle": "Real-time stock deduction, batch selection, and partial dispensing",
+        "type": "hms-billing"
+      }
     ]
   }
 ]

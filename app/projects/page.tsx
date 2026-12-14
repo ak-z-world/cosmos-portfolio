@@ -54,9 +54,9 @@ const ALL_PROJECTS: ProjectItem[] = [
   {
     number: "01",
     id: "crm",
-    title: "Multi-Agent CRM Platform",
+    title: "AI Lead Management CRM",
     category: "crm",
-    desc: "An agentic, multi-tenant CRM with AI agents for lead management, follow-ups, content generation, and automation.",
+    desc: "A multi-tenant CRM with 16 specialised AI agents for lead scoring, follow-ups, customer conversations and reporting.",
     tags: [
       { name: "Django", icon: SiDjango },
       { name: "PostgreSQL", icon: SiPostgresql },
@@ -64,12 +64,12 @@ const ALL_PROJECTS: ProjectItem[] = [
       { name: "AI Agents", icon: Sparkles },
     ],
     graphicType: "crm",
-    metrics: { stat: "92%", label: "Autonomous Follow-Up Rate" },
+    metrics: { stat: "16", label: "Specialised AI Agents" },
     highlights: [
-      "Event-driven multi-agent swarm coordinating automated lead scoring and personalized drafting",
-      "Strict schema-level multi-tenant isolation with zero data bleed across accounts",
-      "Vector RAG pipeline indexing historical customer communications for contextual precision",
-      "Asynchronous Celery workers handling bulk communications without queue starvation",
+      "16 specialised agents for lead scoring, follow-up, conversation handling and reporting",
+      "Full tenant isolation with row-level security, zero data bleed across accounts",
+      "Grounded-figure checks block unapproved prices and hand the conversation to a human",
+      "Strict tool allowlists and autonomy levels: suggest, approve or auto",
     ],
   },
   {
@@ -77,7 +77,7 @@ const ALL_PROJECTS: ProjectItem[] = [
     id: "lms",
     title: "LMS Platform",
     category: "edtech",
-    desc: "A full-featured learning management system with courses, live classes, webinars, assessments, and certifications.",
+    desc: "A learning platform with live classrooms, code practice, quizzes with live leaderboards and a lead CRM with WhatsApp messaging.",
     tags: [
       { name: "Django", icon: SiDjango },
       { name: "DRF" },
@@ -106,11 +106,11 @@ const ALL_PROJECTS: ProjectItem[] = [
       { name: "Real-time" },
     ],
     graphicType: "quiz",
-    metrics: { stat: "<20ms", label: "WebSocket Sync Latency" },
+    metrics: { stat: "Live", label: "Leaderboards During the Quiz" },
     highlights: [
       "Redis Pub/Sub backed WebSocket connection pooling across distributed app nodes",
       "In-memory real-time leaderboard aggregation with atomic Redis sorted sets",
-      "Synchronized question countdown reveals with sub-20ms broadcast latency",
+      "Synchronised question countdowns so every participant sees the same timer",
       "Graceful disconnect recovery preserving live contestant scores and streak states",
     ],
   },
@@ -119,15 +119,15 @@ const ALL_PROJECTS: ProjectItem[] = [
     id: "resume",
     title: "AI Resume Builder",
     category: "ai",
-    desc: "AI-powered resume parsing, ATS scoring, content suggestions, and PDF generation using Gemini and Ollama.",
+    desc: "AI-powered resume parsing, ATS scoring, content suggestions, and PDF generation using Gemini and Groq.",
     tags: [
       { name: "FastAPI", icon: SiFastapi },
       { name: "Gemini" },
-      { name: "Ollama" },
+      { name: "Gemini" },
       { name: "WeasyPrint" },
     ],
     graphicType: "resume",
-    metrics: { stat: "40%", label: "Inference Cost Reduction" },
+    metrics: { stat: "Dual-Model", label: "Gemini and Groq Fallback" },
     highlights: [
       "Section-aware extraction using Llama Parser and dual-model fallback (Gemini & Groq)",
       "High-precision ATS scoring engine matching candidate vectors against job descriptions",
@@ -138,51 +138,51 @@ const ALL_PROJECTS: ProjectItem[] = [
   {
     number: "05",
     id: "content-video-ai",
-    title: "Content & Video AI Platform",
+    title: "Multi-Agent Content Platform",
     category: "media",
-    desc: "A multi-agent content platform to generate scripts, blogs, and videos using Generative AI.",
+    desc: "Three agents, Research, Creator and Publisher, turn one topic into a ready-to-publish content pack.",
     tags: [
       { name: "FastAPI", icon: SiFastapi },
-      { name: "Ollama" },
+      { name: "pgvector" },
       { name: "Gemini" },
       { name: "Content AI", icon: Sparkles },
     ],
     graphicType: "video",
-    metrics: { stat: "13", label: "Coordinated Agent Runtimes" },
+    metrics: { stat: "3", label: "Agents with a Quality Gate" },
     highlights: [
-      "Orchestration of 3 primary agents and 10 specialized sub-agents for multi-format copy generation",
-      "Autonomous tool-use and persistent memory state handling parallel research pipelines",
-      "Analytical RAG agents scraping live trend feeds to maximize content virality and ROI",
-      "Deterministic output formatting with sub-second streaming responses",
+      "Research, Creator and Publisher agents with clear, separate jobs",
+      "Deterministic quality gate checks every number and date against the research",
+      "Hybrid retrieval with pgvector, keyword search and recency over the creator's own content",
+      "Novelty check blocks content too similar to what the creator already published",
     ],
   },
   {
     number: "06",
     id: "voice",
-    title: "Voice AI Platform",
+    title: "Voice AI Agent Platform",
     category: "ai",
-    desc: "A real-time, natural voice conversation platform with STT, LLM, and TTS integration.",
+    desc: "Real-time voice agents for lead qualification and customer calls in English, Tamil and Hindi.",
     tags: [
       { name: "FastAPI", icon: SiFastapi },
-      { name: "Ollama" },
+      { name: "Sarvam AI" },
       { name: "WebRTC" },
       { name: "TTS / STT" },
     ],
     graphicType: "voice",
-    metrics: { stat: "<500ms", label: "End-to-End Voice Latency" },
+    metrics: { stat: "~900ms", label: "Current Response Time per Turn" },
     highlights: [
-      "Sub-500ms streaming latency across the STT → LLM → TTS lifecycle",
-      "Parallel audio pipeline processing with chunk pre-buffering to prevent stutter",
-      "VoIP session state manager with mid-call interruption handling and graceful reconnects",
-      "Direct CRM database synchronization for automatic call summaries and sentiment scoring",
+      "Around 900 ms per turn today, measured per stage, researching under 500 ms",
+      "Full streaming across speech-to-text, LLM reasoning and text-to-speech",
+      "Redis session state with mid-call interruption handling",
+      "Consent ledger, do-not-call enforcement and AI disclosure built in",
     ],
   },
   {
     number: "07",
     id: "hms",
-    title: "Healthcare HMS",
+    title: "Clinic Management System",
     category: "health",
-    desc: "A hospital management system for patients, billing, appointments, and reports.",
+    desc: "Patient records, prescriptions, billing, dispensing and vaccinations, with 20,000+ existing records migrated with care.",
     tags: [
       { name: "Django", icon: SiDjango },
       { name: "DRF" },
@@ -190,12 +190,12 @@ const ALL_PROJECTS: ProjectItem[] = [
       { name: "Reporting" },
     ],
     graphicType: "hms",
-    metrics: { stat: "100%", label: "Data Integrity & Isolation" },
+    metrics: { stat: "20,000+", label: "Existing Patient Records" },
     highlights: [
       "Strict role-based access control (RBAC) ensuring patient health records remain confidential",
       "Automated pharmacy stock deduction tied atomically to doctor prescription orders",
       "Asynchronous PDF medical report dispatching via email and automated notification channels",
-      "Optimized query indexing delivering sub-80ms response times on multi-million row records",
+      "Deployed on AWS Mumbai with print-ready prescription PDFs",
     ],
   },
 ];
@@ -444,8 +444,8 @@ export default function ProjectsPage() {
                               <div className="h-1.5 w-1/2 bg-sky-400 rounded-full" />
                             </div>
                             <div className="flex justify-between items-center text-[9px] font-mono text-emerald-400 bg-slate-900/80 px-2 py-1 rounded">
-                              <span>Autonomous Agent</span>
-                              <span>92%</span>
+                              <span>AI Agents</span>
+                              <span>16</span>
                             </div>
                           </div>
                         )}
@@ -501,7 +501,7 @@ export default function ProjectsPage() {
                             </div>
                             <div className="w-14 h-14 rounded-full border-4 border-emerald-500 flex flex-col items-center justify-center text-center">
                               <span className="text-[8px] font-bold text-slate-400">ATS</span>
-                              <span className="text-xs font-black text-emerald-600 leading-none">92%</span>
+                              <span className="text-xs font-black text-emerald-600 leading-none">Score</span>
                             </div>
                           </div>
                         )}
@@ -537,7 +537,7 @@ export default function ProjectsPage() {
                               <span className="w-1 h-7 bg-blue-600 rounded-full animate-pulse" />
                               <span className="w-1 h-3 bg-blue-600 rounded-full animate-pulse" />
                             </div>
-                            <span className="text-[9px] font-mono text-blue-700 font-bold">Latency &lt;500ms</span>
+                            <span className="text-[9px] font-mono text-blue-700 font-bold">Latency ~900ms</span>
                           </div>
                         )}
 

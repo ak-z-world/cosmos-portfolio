@@ -22,7 +22,7 @@ export default function ProjectsSection() {
     {
       id: "lms",
       title: "LMS Platform",
-      desc: "Live classes, webinars & assessments",
+      desc: "Live classrooms, code practice & quizzes",
       icon: GraduationCap,
       tag: "EdTech",
     },
@@ -42,22 +42,22 @@ export default function ProjectsSection() {
     },
     {
       id: "content-video-ai",
-      title: "Content & Video AI Platform",
-      desc: "Generate scripts, blogs & videos with GenAI",
+      title: "Multi-Agent Content Platform",
+      desc: "Research, Creator & Publisher agents with a quality gate",
       icon: Video,
       tag: "GenAI",
     },
     {
       id: "voice",
-      title: "Voice AI Platform",
-      desc: "Real-time, natural voice conversations",
+      title: "Voice AI Agent Platform",
+      desc: "Real-time voice agents, ~900 ms per turn",
       icon: Mic,
       tag: "VoIP / STT-TTS",
     },
     {
       id: "hms",
-      title: "Healthcare HMS",
-      desc: "Patient, billing & report workflows",
+      title: "Clinic Management System",
+      desc: "Patient records, prescriptions & billing",
       icon: Cross,
       tag: "Healthcare",
     },
@@ -109,12 +109,12 @@ export default function ProjectsSection() {
 
                 <div className="space-y-2">
                   <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white group-hover:text-blue-200 transition-colors">
-                    Multi-Agent CRM Platform
+                    AI Lead Management CRM
                   </h3>
                   <p className="text-sm text-slate-300 leading-relaxed max-w-lg">
-                    An agentic, multi-tenant CRM with AI agents for lead management,
-                    intelligent follow-ups, content generation, and workflow
-                    automation.
+                    A multi-tenant CRM with 16 specialised AI agents for lead
+                    scoring, follow-ups, customer conversations and reporting,
+                    with safety checks before anything is sent.
                   </p>
                 </div>
 
