@@ -22,7 +22,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Gmail SMTP credentials from environment
+    // Gmail SMTP credentials from environment (set in Vercel project settings)
     const gmailUser =
       process.env.GMAIL_USER ||
       process.env.SMTP_USER ||
@@ -31,6 +31,21 @@ export async function POST(req: Request) {
       process.env.GMAIL_APP_PASSWORD ||
       process.env.SMTP_PASS ||
       process.env.GMAIL_PASS;
+    // Messages land in this inbox (defaults to the personal Gmail above)
+    const contactTo = process.env.CONTACT_TO_EMAIL || gmailUser;
+
+    // Escape user input before putting it into the HTML email body
+    const esc = (v: string) =>
+      String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    const safeName = esc(name);
+    const safeEmail = esc(email);
+    const safeInterest = esc(interest || "General Inquiry");
+    const safeMessage = esc(message);
 
     // If Gmail credentials exist, dispatch via nodemailer
     if (gmailPass) {
@@ -45,7 +60,7 @@ export async function POST(req: Request) {
       // 1. Email to Arun
       await transporter.sendMail({
         from: `"${name} (Portfolio)" <${gmailUser}>`,
-        to: gmailUser,
+        to: contactTo,
         replyTo: email,
         subject: `New Inquiry from ${name} — ${interest || "Portfolio Contact"}`,
         text: `Name: ${name}\nEmail: ${email}\nInterest: ${interest}\n\nMessage:\n${message}`,
@@ -57,14 +72,14 @@ export async function POST(req: Request) {
             </div>
             
             <div style="margin-bottom: 20px;">
-              <p style="margin: 0 0 8px; font-size: 14px;"><strong style="color: #334155;">Sender Name:</strong> ${name}</p>
+              <p style="margin: 0 0 8px; font-size: 14px;"><strong style="color: #334155;">Sender Name:</strong> ${safeName}</p>
               <p style="margin: 0 0 8px; font-size: 14px;"><strong style="color: #334155;">Sender Email:</strong> <a href="mailto:${email}" style="color: #2563eb;">${email}</a></p>
-              <p style="margin: 0 0 8px; font-size: 14px;"><strong style="color: #334155;">Project / Interest:</strong> <span style="background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">${interest || "General Inquiry"}</span></p>
+              <p style="margin: 0 0 8px; font-size: 14px;"><strong style="color: #334155;">Project / Interest:</strong> <span style="background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">${safeInterest}</span></p>
             </div>
 
             <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
               <p style="color: #475569; margin: 0 0 6px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">Message Payload</p>
-              <p style="color: #0f172a; margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${message}</p>
+              <p style="color: #0f172a; margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${safeMessage}</p>
             </div>
 
             <div style="font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 12px;">
@@ -85,8 +100,8 @@ export async function POST(req: Request) {
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
               <h3 style="color: #0f172a; margin: 0 0 12px; font-size: 18px;">Thank you for getting in touch!</h3>
               <p style="color: #475569; font-size: 14px; line-height: 1.6; margin: 0 0 16px;">
-                Hi <strong>${name}</strong>,<br/><br/>
-                I've received your message regarding <strong>${interest || "your project"}</strong>. I take every collaboration and engineering inquiry seriously and will get back to you shortly (typically within 24 hours).
+                Hi <strong>${safeName}</strong>,<br/><br/>
+                I've received your message regarding <strong>${esc(interest || "your project")}</strong>. I take every collaboration and engineering inquiry seriously and will get back to you shortly (typically within 24 hours).
               </p>
               <div style="border-top: 1px solid #f1f5f9; padding-top: 16px; margin-top: 20px;">
                 <p style="color: #0f172a; font-weight: bold; margin: 0; font-size: 14px;">Arunkumar Sivakumar</p>
@@ -105,19 +120,17 @@ export async function POST(req: Request) {
         message: "Your message has been sent successfully via Gmail SMTP!",
       });
     } else {
-      // Fallback mode if GMAIL_APP_PASSWORD is not set yet in environment
-      console.log(
-        `[Contact API - Local Log] Message from ${name} <${email}> regarding "${interest}": "${message}".`
+      // SMTP is not configured: fail honestly instead of pretending the mail was sent
+      console.error(
+        "[Contact API] GMAIL_APP_PASSWORD is not set. Message was NOT delivered."
       );
-      console.log(
-        `[Notice] Configure GMAIL_APP_PASSWORD in .env.local to deliver via Gmail SMTP.`
+      return NextResponse.json(
+        {
+          error:
+            "Email service is not configured yet. Please email sivaarun10@gmail.com directly.",
+        },
+        { status: 503 }
       );
-
-      return NextResponse.json({
-        success: true,
-        message:
-          "Your message has been received! (SMTP simulated until GMAIL_APP_PASSWORD is configured).",
-      });
     }
   } catch (error: any) {
     console.error("Error sending contact email:", error);

@@ -86,7 +86,6 @@ export default function AboutSection() {
               </p>
               <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
                 <span>— Arunkumar Sivakumar</span>
-                <span className="text-blue-600 font-semibold">Lead Systems Owner</span>
               </div>
             </div>
           </div>

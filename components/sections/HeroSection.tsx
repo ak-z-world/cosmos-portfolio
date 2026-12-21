@@ -7,9 +7,9 @@ import { ArrowRight, Mail, Terminal } from "lucide-react";
 
 export default function HeroSection() {
   const stats = [
-    { value: "1.5 Years", label: "IT Experience" },
-    { value: "2.5 Years", label: "Total Experience" },
-    { value: "5+", label: "Products in Production" },
+    { value: "1.7 Years", label: "IT Experience" },
+    { value: "2.7 Years", label: "Total Experience" },
+    { value: "3", label: "AI Products, End to End" },
     { value: "1 Person", label: "End-to-End Ownership" },
     { value: "Multiple Domains", label: "CRM • EdTech • AI • Healthcare" },
   ];
@@ -42,10 +42,10 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]"
             >
-              I build production <br className="hidden sm:inline" />
-              AI systems that <br className="hidden sm:inline" />
+              I build AI products <br className="hidden sm:inline" />
+              that ship, <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-600">
-                actually ship.
+                solo, end to end.
               </span>
             </motion.h1>
 
@@ -56,8 +56,9 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl font-normal"
             >
-              Agents, RAG, voice AI, and secure multi-tenant platforms — designed,
-              built, deployed, and maintained end to end.
+              Voice agents, multi-agent systems and RAG platforms, designed, built,
+              deployed and maintained by one engineer. Three AI products built from
+              architecture to production.
             </motion.p>
 
             {/* CTA Buttons */}

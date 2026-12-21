@@ -9,41 +9,32 @@ export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage("");
 
-    // If EmailJS exists on window, trigger it, or simulate fast delivery
-    const emailjs = (typeof window !== "undefined" && (window as any).emailjs) || null;
-    if (emailjs) {
-      emailjs
-        .send("default_service", "template_portfolio", {
-          from_name: form.name,
-          reply_to: form.email,
-          message: form.message,
-        })
-        .then(
-          () => {
-            setIsSubmitting(false);
-            setIsSent(true);
-            setForm({ name: "", email: "", message: "" });
-            setTimeout(() => setIsSent(false), 5000);
-          },
-          () => {
-            // fallback
-            setIsSubmitting(false);
-            setIsSent(true);
-            setForm({ name: "", email: "", message: "" });
-            setTimeout(() => setIsSent(false), 5000);
-          }
-        );
-    } else {
-      setTimeout(() => {
-        setIsSubmitting(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, interest: "General Inquiry" }),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
         setIsSent(true);
         setForm({ name: "", email: "", message: "" });
         setTimeout(() => setIsSent(false), 5000);
-      }, 1000);
+      } else {
+        setErrorMessage(data.error || "Failed to send message. Please try again.");
+      }
+    } catch {
+      setErrorMessage("Network error. Please try again or email sivaarun10@gmail.com directly.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -162,6 +153,12 @@ export default function ContactSection() {
                       </>
                     )}
                   </button>
+
+                  {errorMessage && (
+                    <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                      {errorMessage}
+                    </p>
+                  )}
                 </form>
               </div>
             </div>
